@@ -1,4 +1,4 @@
-[![云途科技 · Yuntu Tech · 角鸮与光标设计窗口](https://raw.githubusercontent.com/YuntuTech/.github/main/profile/yuntu-studio.png)](https://www.yuntuagi.cn/)
+[![云途科技 · Yuntu Tech · 角鸮与八枚官网产品图标组成的扇形卡片](https://raw.githubusercontent.com/YuntuTech/.github/main/profile/yuntu-deck.png)](https://www.yuntuagi.cn/)
 
 ### 你好，我们是来自南京的云途科技团队 👋
 
