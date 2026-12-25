@@ -100,7 +100,7 @@ test('compact directory keeps every project visible once and statistics aligned'
   assert.doesNotMatch(intro,/motion\.gif|screenshots\/|试用与安装|<details open/);
   assert.match(result,/^### 开源作品集　·　6 个公开项目　·　6 个 Star$/m);
   assert.doesNotMatch(result,/<details>|<summary>|主页源码|Star 按公开仓库/);
-  assert.ok(result.trimEnd().endsWith('各项目的使用条件以原仓库为准。本页原创内容适用[云途非商业源码许可 1.1](https://github.com/YuntuTech/.github/blob/main/LICENSE.txt)。商业使用须事先取得书面授权。'));
+  assert.ok(result.trimEnd().endsWith('各项目的使用条件以原仓库为准。本页原创内容适用[MIT 协议](https://github.com/YuntuTech/.github/blob/main/LICENSE.txt)。'));
   const future=render([{...sample(55,'extra','YuntuTech'),description:'内容'.repeat(50)}]);
   assert.match(future,/- \*\*\[extra\].*…/);
   assert.doesNotMatch(future,/## products|## skills|## research/);

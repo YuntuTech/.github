@@ -107,12 +107,12 @@ export function render(repos) {
     authorLinks(),
     '---',
     '### 开源作品集　·　'+count+' 个公开项目　·　'+fmt(total)+' 个 Star',
-    '想换个桌面，可以把同一张照片做成动态光标和桌宠。做短视频时，可以先从评论里找选题，再把参考视频的口播批量转成文字，存进飞书。点开卡片查看用法。各项目授权范围以原仓库许可为准，部分项目仅限非商业使用。'
+    '想换个桌面，可以把同一张照片做成动态光标和桌宠。做短视频时，可以先从评论里找选题，再把参考视频的口播批量转成文字，存进飞书。点开卡片查看用法。各项目授权范围以原仓库许可为准。'
   ];
   for(let i=0;i<cards.length;i+=2) result.push('<p>'+cards.slice(i,i+2).join(' ')+'</p>');
   if(other.length) result.push(other.join('\n'));
   result.push('---',
-    '各项目的使用条件以原仓库为准。本页原创内容适用[云途非商业源码许可 1.1]('+doc+'/blob/main/LICENSE.txt)。商业使用须事先取得书面授权。');
+    '各项目的使用条件以原仓库为准。本页原创内容适用[MIT 协议]('+doc+'/blob/main/LICENSE.txt)。');
   return result.join('\n\n')+'\n';
 }
 if (resolve(process.argv[1])===fileURLToPath(import.meta.url)) {

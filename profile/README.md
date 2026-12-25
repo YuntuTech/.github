@@ -14,7 +14,7 @@
 
 ### 开源作品集　·　6 个公开项目　·　68 个 Star
 
-想换个桌面，可以把同一张照片做成动态光标和桌宠。做短视频时，可以先从评论里找选题，再把参考视频的口播批量转成文字，存进飞书。点开卡片查看用法。各项目授权范围以原仓库许可为准，部分项目仅限非商业使用。
+想换个桌面，可以把同一张照片做成动态光标和桌宠。做短视频时，可以先从评论里找选题，再把参考视频的口播批量转成文字，存进飞书。点开卡片查看用法。各项目授权范围以原仓库许可为准。
 
 <p><a href="https://github.com/yuntu2026/yt-cursor-skin"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/projects/cursor-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/projects/cursor.png" width="49%" alt="角色光标工坊 · 云途 · 用人物或宠物照片制作一套动态鼠标光标。"></picture></a> <a href="https://github.com/yuntu2026/yt-keyboard-pet"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/projects/pet-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/projects/pet.png" width="49%" alt="键鼠桌宠工坊 · 云途 · 把喜欢的角色或猫咪做成会跟着你打字的桌宠。"></picture></a></p>
 
@@ -24,4 +24,4 @@
 
 ---
 
-各项目的使用条件以原仓库为准。本页原创内容适用[云途非商业源码许可 1.1](https://github.com/YuntuTech/.github/blob/main/LICENSE.txt)。商业使用须事先取得书面授权。
+各项目的使用条件以原仓库为准。本页原创内容适用[MIT 协议](https://github.com/YuntuTech/.github/blob/main/LICENSE.txt)。
