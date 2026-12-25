@@ -2,11 +2,11 @@
 
 我们是来自南京的云途科技团队。我们开发桌面应用和内容创作工具，也把制作过程写成教程。第一次用 AI 做项目？跟着[免费教程](https://www.yuntuagi.cn/software/skills/yt-keyboard-pet)，用一张照片做出会打字的桌宠。
 
-<p align="center"><a href="https://www.yuntuagi.cn/learning"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/learn-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/learn.png" width="24%" alt="学习中心"></picture></a> <a href="https://www.yuntuagi.cn/software/skills"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/software-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/software.png" width="24%" alt="Skill 与软件"></picture></a> <a href="https://www.yuntuagi.cn/community"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/community-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/community.png" width="24%" alt="实践社群"></picture></a> <a href="https://www.yuntuagi.cn/enterprise"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/collab-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/collab.png" width="24%" alt="项目合作"></picture></a></p>
+<p align="center"><a href="https://www.yuntuagi.cn/learning"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/ai-learn-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/ai-learn.png" width="24%" alt="AI免费学习"></picture></a> <a href="https://www.yuntuagi.cn/software/skills"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/software-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/software.png" width="24%" alt="Skill 与软件"></picture></a> <a href="https://www.yuntuagi.cn/community"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/community-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/community.png" width="24%" alt="实践社群"></picture></a> <a href="https://www.yuntuagi.cn/enterprise"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/collab-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/collab.png" width="24%" alt="项目合作"></picture></a></p>
 
-### 作品集　·　6 个公开项目　·　68 个 Star
+### 开源作品集　·　6 个公开项目　·　68 个 Star
 
-想换个桌面，可以把同一张照片做成动态光标和桌宠。做短视频时，可以先从评论里找选题，再把参考视频的口播批量转成文字，存进飞书。点开卡片就能查看项目说明和用法。
+想换个桌面，可以把同一张照片做成动态光标和桌宠。做短视频时，可以先从评论里找选题，再把参考视频的口播批量转成文字，存进飞书。点开卡片查看用法。各项目授权范围以原仓库许可为准，部分项目仅限非商业使用。
 
 <p><a href="https://github.com/yuntu2026/yt-cursor-skin"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/projects/cursor-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/projects/cursor.png" width="49%" alt="角色光标工坊 · 云途 · 用人物或宠物照片制作一套动态鼠标光标。"></picture></a> <a href="https://github.com/yuntu2026/yt-keyboard-pet"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/projects/pet-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/projects/pet.png" width="49%" alt="键鼠桌宠工坊 · 云途 · 把喜欢的角色或猫咪做成会跟着你打字的桌宠。"></picture></a></p>
 
@@ -16,11 +16,15 @@
 
 ---
 
-每天都在重复哪一步？把你现在的做法和想省下的时间写给我们，一起看看 AI 能帮上什么忙。
+每天都在重复哪一步？加微信告诉我们你现在的做法，一起看看 AI 能帮上什么忙。
 
-<p align="center"><a href="mailto:yuntu961@gmail.com"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/mail-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/mail.png" width="49%" alt="一起做个工具，写信到 yuntu961@gmail.com"></picture></a> <a href="https://www.yuntuagi.cn/enterprise"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/business-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/business.png" width="24%" alt="企业服务"></picture></a> <a href="https://www.yuntuagi.cn/"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/web-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/web.png" width="24%" alt="云途官网"></picture></a></p>
+<p align="center"><a href="https://github.com/YuntuTech/.github/blob/main/profile/wechat.md"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/wechat-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/wechat.png" width="49%" alt="一起做个工具 · 微信号 TQwendao，点击查看并复制"></picture></a> <a href="https://www.yuntuagi.cn/enterprise"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/business-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/business.png" width="24%" alt="企业服务"></picture></a> <a href="https://www.yuntuagi.cn/"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/web-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/web.png" width="24%" alt="云途官网"></picture></a></p>
 
-<p align="center"><a href="https://github.com/yuntu2026"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/yuntu.png" height="37" alt="项目作者 · 云途"></a>　<a href="https://github.com/appleboluo"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/boluo.png" height="37" alt="项目作者 · 菠萝同学"></a></p>
+---
+
+### 社群现有共创者
+
+<p align="center"><a href="https://github.com/yuntu2026"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/yuntu.png" height="37" alt="社群共创者 · 云途"></a>　<a href="https://github.com/appleboluo"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/boluo.png" height="37" alt="社群共创者 · 菠萝同学"></a></p>
 
 <details>
 <summary>使用许可与统计说明</summary>

@@ -65,13 +65,13 @@ function project(r) {
 }
 
 const navigation=[
-  ['learn','学习中心',site+'/learning',24],
+  ['ai-learn','AI免费学习',site+'/learning',24],
   ['software','Skill 与软件',site+'/software/skills',24],
   ['community','实践社群',site+'/community',24],
   ['collab','项目合作',site+'/enterprise',24]
 ];
 const contact=[
-  ['mail','一起做个工具，写信到 yuntu961@gmail.com','mailto:yuntu961@gmail.com',49],
+  ['wechat','一起做个工具 · 微信号 TQwendao，点击查看并复制',doc+'/blob/main/profile/wechat.md',49],
   ['business','企业服务',site+'/enterprise',24],
   ['web','云途官网',site+'/',24]
 ];
@@ -84,7 +84,7 @@ function linkRow(items) {
 function authorLinks() {
   return '<p align="center">'+[...authors].map(([user,name])=>{
     const key=user==='yuntu2026'?'yuntu':'boluo';
-    return `<a href="https://github.com/${user}"><img src="${art}links/${key}.png" height="37" alt="项目作者 · ${name}"></a>`;
+    return `<a href="https://github.com/${user}"><img src="${art}links/${key}.png" height="37" alt="社群共创者 · ${name}"></a>`;
   }).join('　')+'</p>';
 }
 
@@ -108,14 +108,16 @@ export function render(repos) {
     `<a href="${site}/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="${banner}"><img src="${art}yuntu-seven.webp" alt="云途科技 · Yuntu Tech · 角鸮与六款工具轮播，涵盖角色光标、键鼠桌宠、抖音入库、选题分析、字幕提取和作品下载" width="100%"></picture></a>`,
     '我们是来自南京的云途科技团队。我们开发桌面应用和内容创作工具，也把制作过程写成教程。第一次用 AI 做项目？跟着[免费教程]('+site+'/software/skills/yt-keyboard-pet)，用一张照片做出会打字的桌宠。',
     linkRow(navigation),
-    '### 作品集　·　'+count+' 个公开项目　·　'+fmt(total)+' 个 Star',
-    '想换个桌面，可以把同一张照片做成动态光标和桌宠。做短视频时，可以先从评论里找选题，再把参考视频的口播批量转成文字，存进飞书。点开卡片就能查看项目说明和用法。'
+    '### 开源作品集　·　'+count+' 个公开项目　·　'+fmt(total)+' 个 Star',
+    '想换个桌面，可以把同一张照片做成动态光标和桌宠。做短视频时，可以先从评论里找选题，再把参考视频的口播批量转成文字，存进飞书。点开卡片查看用法。各项目授权范围以原仓库许可为准，部分项目仅限非商业使用。'
   ];
   for(let i=0;i<cards.length;i+=2) result.push('<p>'+cards.slice(i,i+2).join(' ')+'</p>');
   if(other.length) result.push(other.join('\n'));
   result.push('---',
-    '每天都在重复哪一步？把你现在的做法和想省下的时间写给我们，一起看看 AI 能帮上什么忙。',
+    '每天都在重复哪一步？加微信告诉我们你现在的做法，一起看看 AI 能帮上什么忙。',
     linkRow(contact),
+    '---',
+    '### 社群现有共创者',
     authorLinks(),
     '<details>\n<summary>使用许可与统计说明</summary>\n\n各项目的使用条件以原仓库为准。本页原创内容适用[云途非商业源码许可 1.1]('+doc+'/blob/main/LICENSE.txt)。商业使用须事先取得书面授权。\n\nStar 按公开仓库去重汇总，含主页仓库。项目数不含主页仓库。'+(profiles.length?'主页源码 · '+profiles.join(' / '):'')+'\n\n</details>');
   return result.join('\n\n')+'\n';

@@ -12,17 +12,20 @@ test('keep the official company link, artwork and contact when regenerating',()=
   assert.ok(markdown.includes('profile/yuntu-seven.webp'));
   assert.ok(existsSync(new URL('../profile/yuntu-seven.webp',import.meta.url)));
   assert.ok(existsSync(new URL('../profile/yuntu-seven.png',import.meta.url)));
-  assert.ok(markdown.includes('href="mailto:yuntu961@gmail.com"'));
+  assert.match(markdown,/微信号 TQwendao/);
+  assert.ok(existsSync(new URL('../profile/wechat.md',import.meta.url)));
+  assert.match(markdown,/AI免费学习/);
+  assert.match(markdown,/### 社群现有共创者[^]*?社群共创者 · 云途[^]*?社群共创者 · 菠萝同学/);
 });
 test('navigation, contact and author cards use the right links and local artwork',()=>{
   const page=render([]);
   const site='https://www.yuntuagi.cn';
   for(const [key,dest] of Object.entries({
-    learn:site+'/learning',software:site+'/software/skills',community:site+'/community',
-    collab:site+'/enterprise',mail:'mailto:yuntu961@gmail.com',business:site+'/enterprise',web:site+'/',
+    'ai-learn':site+'/learning',software:site+'/software/skills',community:site+'/community',
+    collab:site+'/enterprise',wechat:'https://github.com/YuntuTech/.github/blob/main/profile/wechat.md',business:site+'/enterprise',web:site+'/',
     yuntu:'https://github.com/yuntu2026',boluo:'https://github.com/appleboluo'
   })){
-    const author=dest.startsWith('https://github.com/');
+    const author=['yuntu','boluo'].includes(key);
     const start=page.indexOf('profile/links/'+key+'.png');
     assert.ok(start>0);
     assert.ok(page.slice(page.lastIndexOf('<a ',start),start).startsWith('<a href="'+dest+'">'));
@@ -91,7 +94,7 @@ test('compact directory keeps every project visible once and statistics aligned'
   assert.match(intro,/键鼠桌宠工坊 · 云途/);
   assert.equal(intro.match(/github\.com\/yuntu2026\/tool-/g)?.length,6);
   assert.doesNotMatch(intro,/motion\.gif|screenshots\/|试用与安装|<details open/);
-  assert.match(result,/^### 作品集　·　6 个公开项目　·　6 个 Star$/m);
+  assert.match(result,/^### 开源作品集　·　6 个公开项目　·　6 个 Star$/m);
   assert.deepEqual(result.match(/<summary>.*?<\/summary>/g),['<summary>使用许可与统计说明</summary>']);
   const future=render([{...sample(55,'extra','YuntuTech'),description:'内容'.repeat(50)}]);
   assert.match(future,/- \*\*\[extra\].*…/);
