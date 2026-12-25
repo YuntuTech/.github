@@ -1,12 +1,25 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {collect,render} from './update.mjs';
+import {existsSync} from 'node:fs';
 const sample=(id,name,login,stars=1)=>({id,name,owner:{login},full_name:login+'/'+name,visibility:'public',private:false,stargazers_count:stars});
 test('keep the official company link, artwork and contact when regenerating',()=>{
   const markdown=render([]);
   assert.ok(markdown.includes('来自南京的云途科技团队'));
   assert.ok(markdown.includes('profile/yuntu-tech.png)](https://www.yuntuagi.cn/)'));
   assert.ok(markdown.includes('[yuntu961@gmail.com](mailto:yuntu961@gmail.com)'));
+});
+test('showcase keeps real demos, learning, tool and collaboration destinations',()=>{
+  const preview=render([sample(1505623748,'cursor','yuntu2026'),sample(1508814799,'pet','yuntu2026'),sample(1510370285,'science','appleboluo')]);
+  for(const [file,slug] of [['learn','learning'],['tools','software/skills'],['contact','enterprise']]){
+    assert.ok(existsSync(new URL('../profile/'+file+'.svg',import.meta.url)));
+    assert.ok(preview.includes('href="https://www.yuntuagi.cn/'+slug+'"'));
+    assert.ok(preview.includes('/profile/'+file+'.svg'));
+  }
+  assert.equal(preview.match(/motion\.gif/g)?.length,2);
+  assert.equal(preview.match(/science\/main\/screenshots\//g)?.length,5);
+  assert.ok(!preview.includes('| :---'));
+  assert.ok(!render([]).includes('motion.gif'));
 });
 test('only public repositories owned by listed accounts, once per ID',()=>{
   const visited=[];

@@ -5,15 +5,14 @@ import {resolve} from 'node:path';
 
 const company = 'YuntuTech';
 const authors = new Map([['yuntu2026','云途'],['appleboluo','菠萝同学']]);
-const sections = ['桌面应用','内容创作','研究项目','其他项目'];
-// Numeric IDs survive repository renames.
+// Metadata is keyed by immutable repository ID so links survive a rename.
 const catalog = new Map([
-  [1505623748, [0,'角色光标工坊','用参考图制作一套 Windows 光标，支持预览、安装和还原。']],
-  [1508814799, [0,'键鼠桌宠工坊','把人物或猫咪做成桌宠，让它跟着鼠标移动、敲键盘。']],
-  [1505667800, [1,'AI 选题工作台','汇总抖音、B 站和 X 的热门作品，从评论中整理选题和拍摄稿。']],
-  [1497260033, [1,'抖音入库工具','提取视频音频，在本机转写口播内容并归档到飞书多维表格。']],
-  [1510370285, [1,'像素街机科普','用代码制作像素风科普短片，提供可运行的示例。']],
-  [1485525582, [2,'OKX 网格回测','用历史数据比较网格参数，仅供学习研究。']]
+  [1505623748, ['desktop','角色光标工坊','选一张喜欢的照片，从 16 种画风里挑一种，做出包含指向、忙碌、拖动等状态的整套光标。']],
+  [1508814799, ['desktop','键鼠桌宠工坊','你打字，它也跟着敲。停下来，它就把一只手放回鼠标，眼睛跟着光标走。']],
+  [1505667800, ['video','AI 选题工作台','视频下面几百条评论，大家反复问的是什么？把这些问题挑出来，整理成下一条视频的拍摄稿。']],
+  [1497260033, ['video','抖音入库工具','把收藏的视频转成逐字稿，连同原链接存进飞书。下次哪怕只记得一句台词，也能搜到原视频。']],
+  [1510370285, ['video','像素街机科普','血小板怎么堵住伤口？把它做成一关像素游戏，看看血小板赶来填补缺口、纤维蛋白织网加固的过程。']],
+  [1485525582, ['research','OKX 网格回测','用不同时间段的历史数据对比网格参数。仅供学习研究。']]
 ]);
 const doc = 'https://github.com/YuntuTech/.github';
 const safe = text => String(text || '').replace(/[\r\n]+/g,' ').replace(/[&<>|\[\]\\*_!`~@]/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -39,34 +38,78 @@ export function collect(query){
   return [...repos.values()];
 }
 
+const site='https://www.yuntuagi.cn';
+const raw='https://raw.githubusercontent.com/';
+const art=raw+'YuntuTech/.github/main/profile/';
+const navigation=[
+  ['learn','免费学 AI','/learning'],
+  ['tools','找更多工具','/software/skills'],
+  ['contact','聊聊合作','/enterprise']
+];
+
+function gallery(url, pictures, width) {
+  return '<p align="center">'+pictures.map(([src,alt])=>
+    '<a href="'+url+'"><img src="'+src+'" width="'+width+'%" alt="'+alt+'"></a>'
+  ).join(' ')+'</p>';
+}
+
+function project(r) {
+  const owner=r.owner.login;
+  const url='https://github.com/'+r.full_name;
+  const base=raw+r.full_name+'/main/';
+  const [group,title,summary]=catalog.get(r.id) || ['other',r.name,r.description || '查看项目说明'];
+  const flags=(r.archived?' · 已归档':'')+(r.fork?' · Fork':'');
+  const author=authors.has(owner)?link(owner):company;
+  const stars=r.stargazers_count?'　⭐ '+fmt(r.stargazers_count):'';
+  const parts=['**['+safe(title)+']('+url+')**　·　'+author+stars+flags+'\n\n'+safe(summary)];
+  if (group==='desktop') {
+    const pet=r.id===1508814799;
+    const alt=pet?'键鼠桌宠的待机、打字与表情演示':'自定义光标在不同操作下的动画效果';
+    const slug=pet?'yt-keyboard-pet':'yt-cursor-skin';
+    parts.push('[!['+alt+']('+base+'docs/images/motion.gif)]('+url+')',
+      '[试用与安装]('+url+'#readme)　·　[查看 Skill 用法]('+site+'/software/skills/'+slug+')');
+  }
+  if(r.id===1510370285) {
+    const scenes=[['01-clot','血管止血'],['02-neutrophil','白细胞追击'],['03-oxygen','红细胞送氧'],['04-cilia','气道清灰'],['05-pupil','瞳孔调光']];
+    parts.push(gallery(url,scenes.map(([name,label])=>[base+'screenshots/'+name+'.png',label]),19));
+  }
+  return {group,body:parts.join('\n\n')};
+}
+
 export function render(repos) {
-  const rows = sections.map(()=>[]);
-  const profiles = [];
-  let total=0;
-  const order = [...catalog.keys()];
-  const rank = id=>catalog.has(id)?order.indexOf(id):order.length;
-  for (const r of [...repos].sort((a,b)=>rank(a.id)-rank(b.id)||a.full_name.localeCompare(b.full_name))) {
+  const profiles=[], groups=new Map();
+  let total=0,count=0;
+  const order=[...catalog.keys()];
+  const rank=id=>catalog.has(id)?order.indexOf(id):order.length;
+  for(const r of [...repos].sort((a,b)=>rank(a.id)-rank(b.id)||a.full_name.localeCompare(b.full_name))) {
     const owner=r.owner.login;
-    const stars=r.stargazers_count;
-    total+=stars;
-    if (r.full_name===company+'/.github' || r.name.toLowerCase()===owner.toLowerCase()) {
+    total+=r.stargazers_count;
+    if(r.full_name===company+'/.github' || r.name.toLowerCase()===owner.toLowerCase()){
       profiles.push('['+(authors.get(owner) || '组织主页')+'](https://github.com/'+r.full_name+')');
       continue;
     }
-    const [group,title,summary] = catalog.get(r.id) || [3,r.name,r.description || '查看项目文档'];
-    const flags = (r.archived?' · 已归档':'')+(r.fork?' · Fork':'');
-    rows[group].push('| '+sections[group]+' | **['+safe(title)+'](https://github.com/'+r.full_name+')**'+flags+' | '+safe(summary)+' | '+(authors.has(owner)?link(owner):company)+' | '+fmt(stars)+' |');
+    const {group,body}=project(r);
+    if(!groups.has(group)) groups.set(group,[]);
+    groups.get(group).push(body);
+    count++;
   }
   const result=[
-    '[![云途科技 · Yuntu Tech · 南京长江大桥与紫峰大厦剪影](https://raw.githubusercontent.com/YuntuTech/.github/main/profile/yuntu-tech.png)](https://www.yuntuagi.cn/)',
-    '我们是来自南京的云途科技团队。我们做 AI 创作工具和 Windows 桌面应用，也把开发过程写成教程。点击下方项目名称，查看使用说明和下载方式。',
-    '**'+rows.flat().length+' 个公开项目**　·　**'+fmt(total)+' 个 Star**　·　[云途官网](https://www.yuntuagi.cn/)　·　[yuntu961@gmail.com](mailto:yuntu961@gmail.com)'
+    '[![云途科技 · Yuntu Tech · 南京长江大桥与紫峰大厦剪影]('+art+'yuntu-tech.png)]('+site+'/)',
+    '### 你好，我们是来自南京的云途科技团队 👋',
+    '**想学 AI？先拿一张猫咪照片试试。** 跟着教程把它做成一套鼠标光标，或者让小猫坐到桌面上，陪你一起敲键盘。想先看看效果？下面就有现成的作品可以试。',
+    '<p align="center">'+navigation.map(([name,alt,path])=>'<a href="'+site+path+'"><img src="'+art+name+'.svg?v=1" alt="'+alt+'" width="32%"></a>').join(' ')+'</p>',
+    '<p align="center"><strong>'+count+' 个公开项目</strong>　 ·　 <strong>'+fmt(total)+' 个 Star</strong></p>'
   ];
-  result.push(['| 分类 | 项目 | 用途 | 作者 | Star |','| :--- | :--- | :--- | :--- | ---: |',...rows.flat()].join('\n'));
-  result.push('### 作者主页',
-    [...authors.keys()].map(user=>'[<img src="https://github.com/'+user+'.png?size=96" width="44" height="44" alt="'+authors.get(user)+'" />](https://github.com/'+user+') '+link(user)).join('　　 '),
-    '<sub>Star 按公开仓库去重汇总，含主页仓库。项目数不含主页仓库。'+(profiles.length?'主页源码 · '+profiles.join(' / '):'')+'</sub>',
-    '各项目的使用和授权条件以原仓库说明为准。本页原创内容适用[云途非商业源码许可 1.1]('+doc+'/blob/main/LICENSE.txt)。');
+  if(groups.has('desktop')) result.push('## 用一张照片，换个桌面',...groups.get('desktop'),
+    '<sub>胡桃、神里绫华示例仅供免费试用，角色版权归米哈游所有。输入密码前请暂停桌宠的键鼠联动。</sub>');
+  if(groups.has('video')) result.push('## 从一个选题到一条短片',...groups.get('video'));
+  if(groups.has('research')) result.push('### 研究项目',...groups.get('research'));
+  if(groups.has('other')) result.push('### 更多项目',...groups.get('other'));
+  result.push('## 有个想做的工具？来找我们聊聊',
+    '你可以直接告诉我们，平时哪件事最费时间、现在怎么做、希望 AI 帮到哪一步。想自己动手，可以跟着[免费教程]('+site+'/learning)练习。想和我们一起做，欢迎[聊聊项目合作]('+site+'/enterprise)，或发邮件到 [yuntu961@gmail.com](mailto:yuntu961@gmail.com)。',
+    '<p align="center">'+[...authors].map(([user,name])=>'<a href="https://github.com/'+user+'"><img src="https://github.com/'+user+'.png?size=120" height="48" width="48" align="middle" alt="'+name+'的头像"> &nbsp;<strong>'+name+'</strong></a>').join('　　　 ')+'</p>',
+    '<p align="center"><a href="'+site+'/community">了解云途 AI 实践社群</a>　 ·　 <a href="'+site+'/software">浏览全部软件</a>　 ·　 <a href="'+site+'/">云途官网</a></p>',
+    '<details>\n<summary>使用许可与统计说明</summary>\n\n各项目的使用条件以原仓库为准。本页原创内容适用[云途非商业源码许可 1.1]('+doc+'/blob/main/LICENSE.txt)。商业使用须事先取得书面授权。\n\nStar 按公开仓库去重汇总，含主页仓库。项目数不含主页仓库。'+(profiles.length?'主页源码 · '+profiles.join(' / '):'')+'\n\n</details>');
   return result.join('\n\n')+'\n';
 }
 if (resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
