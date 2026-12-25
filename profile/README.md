@@ -1,4 +1,4 @@
-[![云途科技 · Yuntu Tech · 南京长江大桥与紫峰大厦剪影](https://raw.githubusercontent.com/YuntuTech/.github/main/profile/yuntu-tech.png)](https://www.yuntuagi.cn/)
+[![云途科技 · Yuntu Tech · AI 实践、创作工具与桌面应用](https://raw.githubusercontent.com/YuntuTech/.github/main/profile/yuntu-tech.png)](https://www.yuntuagi.cn/)
 
 ### 你好，我们是来自南京的云途科技团队 👋
 

@@ -95,7 +95,7 @@ export function render(repos) {
     count++;
   }
   const result=[
-    '[![云途科技 · Yuntu Tech · 南京长江大桥与紫峰大厦剪影]('+art+'yuntu-tech.png)]('+site+'/)',
+    '[![云途科技 · Yuntu Tech · AI 实践、创作工具与桌面应用]('+art+'yuntu-tech.png)]('+site+'/)',
     '### 你好，我们是来自南京的云途科技团队 👋',
     '想学 AI？跟着免费教程做一套自己的鼠标光标，或是用一张照片，让家里的猫陪你敲键盘。',
     '<p align="center">'+navigation.map(([name,alt,path])=>'<a href="'+site+path+'"><img src="'+art+name+'.svg?v=1" alt="'+alt+'" width="32%"></a>').join(' ')+'</p>',
