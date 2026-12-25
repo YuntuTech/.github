@@ -71,9 +71,10 @@ const navigation=[
   ['collab','项目合作',site+'/enterprise',24]
 ];
 const contact=[
-  ['wechat','一起做个工具 · 微信号 TQwendao，点击查看并复制',doc+'/blob/main/profile/wechat.md',49],
-  ['business','企业服务',site+'/enterprise',24],
-  ['web','云途官网',site+'/',24]
+  ['chat','一起做个工具 · 微信号 TQwendao，点击查看并复制',doc+'/blob/main/profile/wechat.md',24],
+  ['course','AI实战教学',site+'/community',24],
+  ['company','企业服务',site+'/enterprise',24],
+  ['home','云途官网',site+'/',24]
 ];
 function linkRow(items) {
   return '<p align="center">'+items.map(([key,label,href,width])=>{
@@ -114,7 +115,7 @@ export function render(repos) {
   for(let i=0;i<cards.length;i+=2) result.push('<p>'+cards.slice(i,i+2).join(' ')+'</p>');
   if(other.length) result.push(other.join('\n'));
   result.push('---',
-    '每天都在重复哪一步？加微信告诉我们你现在的做法，一起看看 AI 能帮上什么忙。',
+    '想学 AI，欢迎来社群一起做项目。想聊工具开发或企业培训，可以加微信 `TQwendao`。',
     linkRow(contact),
     '---',
     '### 社群现有共创者',

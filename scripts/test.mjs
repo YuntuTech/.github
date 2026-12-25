@@ -15,6 +15,7 @@ test('keep the official company link, artwork and contact when regenerating',()=
   assert.match(markdown,/微信号 TQwendao/);
   assert.ok(existsSync(new URL('../profile/wechat.md',import.meta.url)));
   assert.match(markdown,/AI免费学习/);
+  assert.match(markdown,/AI实战教学/);
   assert.match(markdown,/### 社群现有共创者[^]*?社群共创者 · 云途[^]*?社群共创者 · 菠萝同学/);
 });
 test('navigation, contact and author cards use the right links and local artwork',()=>{
@@ -22,7 +23,8 @@ test('navigation, contact and author cards use the right links and local artwork
   const site='https://www.yuntuagi.cn';
   for(const [key,dest] of Object.entries({
     'ai-learn':site+'/learning',software:site+'/software/skills',community:site+'/community',
-    collab:site+'/enterprise',wechat:'https://github.com/YuntuTech/.github/blob/main/profile/wechat.md',business:site+'/enterprise',web:site+'/',
+    collab:site+'/enterprise',chat:'https://github.com/YuntuTech/.github/blob/main/profile/wechat.md',
+    course:site+'/community',company:site+'/enterprise',home:site+'/',
     yuntu:'https://github.com/yuntu2026',boluo:'https://github.com/appleboluo'
   })){
     const author=['yuntu','boluo'].includes(key);
