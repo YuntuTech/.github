@@ -8,10 +8,10 @@ test('keep the official company link, artwork and contact when regenerating',()=
   assert.ok(markdown.includes('来自南京的云途科技团队'));
   assert.ok(markdown.includes('<a href="https://www.yuntuagi.cn/"><picture>'));
   assert.ok(markdown.includes('prefers-reduced-motion: reduce'));
-  assert.ok(markdown.includes('profile/yuntu-collage.png'));
-  assert.ok(markdown.includes('profile/yuntu-shuffle.webp'));
-  assert.ok(existsSync(new URL('../profile/yuntu-shuffle.webp',import.meta.url)));
-  assert.ok(existsSync(new URL('../profile/yuntu-collage.png',import.meta.url)));
+  assert.ok(markdown.includes('profile/yuntu-seven.png'));
+  assert.ok(markdown.includes('profile/yuntu-seven.webp'));
+  assert.ok(existsSync(new URL('../profile/yuntu-seven.webp',import.meta.url)));
+  assert.ok(existsSync(new URL('../profile/yuntu-seven.png',import.meta.url)));
   assert.ok(markdown.includes('[yuntu961@gmail.com](mailto:yuntu961@gmail.com)'));
 });
 test('showcase keeps real demos, learning, tool and collaboration destinations',()=>{

@@ -1,4 +1,4 @@
-<a href="https://www.yuntuagi.cn/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/yuntu-collage.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/yuntu-shuffle.webp" alt="云途科技 · Yuntu Tech · 角色光标工坊、键鼠桌宠工坊与抖音入库工具" width="100%"></picture></a>
+<a href="https://www.yuntuagi.cn/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/yuntu-seven.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/yuntu-seven.webp" alt="云途科技 · Yuntu Tech · 角鸮与六款工具轮播，涵盖角色光标、键鼠桌宠、抖音入库、选题分析、字幕提取和作品下载" width="100%"></picture></a>
 
 ### 你好，我们是来自南京的云途科技团队 👋
 
