@@ -12,9 +12,9 @@ test('keep the official company link, artwork and contact when regenerating',()=
   assert.ok(markdown.includes('profile/yuntu-seven.webp'));
   assert.ok(existsSync(new URL('../profile/yuntu-seven.webp',import.meta.url)));
   assert.ok(existsSync(new URL('../profile/yuntu-seven.png',import.meta.url)));
-  assert.match(markdown,/微信号 TQwendao/);
-  assert.ok(existsSync(new URL('../profile/wechat.md',import.meta.url)));
-  assert.match(markdown,/AI免费学习/);
+  assert.equal(markdown.match(/TQwendao/g)?.length,1);
+  assert.ok(markdown.includes('`TQwendao`（云途本人）'));
+  assert.doesNotMatch(markdown,/wechat[.]md|AI免费学习|profile\/links\/collab/);
   assert.match(markdown,/AI实战教学/);
   assert.match(markdown,/### 社群现有共创者[^]*?社群共创者 · 云途[^]*?社群共创者 · 菠萝同学/);
 });
@@ -22,9 +22,7 @@ test('navigation, contact and author cards use the right links and local artwork
   const page=render([]);
   const site='https://www.yuntuagi.cn';
   for(const [key,dest] of Object.entries({
-    'ai-learn':site+'/learning',software:site+'/software/skills',community:site+'/community',
-    collab:site+'/enterprise',chat:'https://github.com/YuntuTech/.github/blob/main/profile/wechat.md',
-    course:site+'/community',company:site+'/enterprise',home:site+'/',
+    personal:site+'/enterprise',course:site+'/community',company:site+'/enterprise?tab=services',home:site+'/',
     yuntu:'https://github.com/yuntu2026',boluo:'https://github.com/appleboluo'
   })){
     const author=['yuntu','boluo'].includes(key);
@@ -40,9 +38,11 @@ test('navigation, contact and author cards use the right links and local artwork
 });
 test('keep learning, tool and collaboration links without the demo section',()=>{
   const preview=render([sample(1505623748,'cursor','yuntu2026'),sample(1508814799,'pet','yuntu2026'),sample(1510370285,'science','appleboluo')]);
-  for(const route of ['learning','software/skills','community','enterprise']){
+  for(const route of ['community','enterprise','enterprise?tab=services']){
     assert.ok(preview.includes('href="https://www.yuntuagi.cn/'+route+'"'));
   }
+  assert.equal(preview.match(/width="24%"/g)?.length,4);
+  assert.match(preview,/想学 AI[^]*?links\/personal.png[^]*?社群现有共创者[^]*?开源作品集[^]*?projects\/cursor.png/);
   assert.doesNotMatch(preview,/width="32%"/);
   assert.doesNotMatch(preview,/查看作品演示|motion\.gif|screenshots\//);
   assert.ok(!preview.includes('| :---'));
@@ -83,7 +83,7 @@ test('compact directory keeps every project visible once and statistics aligned'
   const repos=[1505623748,1508814799,1505667800,1497260033,1510370285,1485525582]
     .map((id,i)=>sample(id,'tool-'+i,'yuntu2026'));
   const result=render(repos);
-  const intro=result.split('\n---\n')[0];
+  const intro=result.split('### 开源作品集')[1];
   assert.equal(intro.match(/width="49%"/g)?.length,6);
   assert.equal(intro.match(/<p><a href=/g)?.length,3);
   for(const key of ['cursor','pet','topics','archive','arcade','grid']){

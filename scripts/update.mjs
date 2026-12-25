@@ -64,16 +64,10 @@ function project(r) {
   return body;
 }
 
-const navigation=[
-  ['ai-learn','AI免费学习',site+'/learning',24],
-  ['software','Skill 与软件',site+'/software/skills',24],
-  ['community','实践社群',site+'/community',24],
-  ['collab','项目合作',site+'/enterprise',24]
-];
 const contact=[
-  ['chat','一起做个工具 · 微信号 TQwendao，点击查看并复制',doc+'/blob/main/profile/wechat.md',24],
+  ['personal','一起做个工具 · 个人合作',site+'/enterprise',24],
   ['course','AI实战教学',site+'/community',24],
-  ['company','企业服务',site+'/enterprise',24],
+  ['company','企业服务',site+'/enterprise?tab=services',24],
   ['home','云途官网',site+'/',24]
 ];
 function linkRow(items) {
@@ -107,19 +101,17 @@ export function render(repos) {
   const result=[
     `<a href="${site}/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="${banner}"><img src="${art}yuntu-seven.webp" alt="云途科技 · Yuntu Tech · 角鸮与六款工具轮播，涵盖角色光标、键鼠桌宠、抖音入库、选题分析、字幕提取和作品下载" width="100%"></picture></a>`,
     '我们是来自南京的云途科技团队。我们开发桌面应用和内容创作工具，也把制作过程写成教程。第一次用 AI 做项目？跟着[免费教程]('+site+'/software/skills/yt-keyboard-pet)，用一张照片做出会打字的桌宠。',
-    linkRow(navigation),
+    '想学 AI，欢迎来社群一起做项目。想聊工具开发或企业培训，可以加微信 `TQwendao`（云途本人）。',
+    linkRow(contact),
+    '### 社群现有共创者',
+    authorLinks(),
+    '---',
     '### 开源作品集　·　'+count+' 个公开项目　·　'+fmt(total)+' 个 Star',
     '想换个桌面，可以把同一张照片做成动态光标和桌宠。做短视频时，可以先从评论里找选题，再把参考视频的口播批量转成文字，存进飞书。点开卡片查看用法。各项目授权范围以原仓库许可为准，部分项目仅限非商业使用。'
   ];
   for(let i=0;i<cards.length;i+=2) result.push('<p>'+cards.slice(i,i+2).join(' ')+'</p>');
   if(other.length) result.push(other.join('\n'));
   result.push('---',
-    '想学 AI，欢迎来社群一起做项目。想聊工具开发或企业培训，可以加微信 `TQwendao`。',
-    linkRow(contact),
-    '---',
-    '### 社群现有共创者',
-    authorLinks(),
-    '---',
     '各项目的使用条件以原仓库为准。本页原创内容适用[云途非商业源码许可 1.1]('+doc+'/blob/main/LICENSE.txt)。商业使用须事先取得书面授权。');
   return result.join('\n\n')+'\n';
 }
