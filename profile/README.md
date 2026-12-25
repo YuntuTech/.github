@@ -1,4 +1,4 @@
-[![云途科技 · Yuntu Tech — AI 实践、创作工具与桌面应用](https://raw.githubusercontent.com/YuntuTech/.github/main/profile/banner.png)](https://www.yuntuagi.cn/)
+# 云途科技 · Yuntu Tech
 
 我们是南京天奇云途网络科技有限公司。这里汇集了团队公开发布的工具、Skill 和研究项目。点击项目名称即可查看使用说明和下载方式。
 
