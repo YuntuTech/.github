@@ -4,6 +4,7 @@ import {collect,render} from './update.mjs';
 const sample=(id,name,login,stars=1)=>({id,name,owner:{login},full_name:login+'/'+name,visibility:'public',private:false,stargazers_count:stars});
 test('keep the official company link, artwork and contact when regenerating',()=>{
   const markdown=render([]);
+  assert.ok(markdown.includes('来自南京的云途科技团队'));
   assert.ok(markdown.includes('profile/yuntu-tech.png)](https://www.yuntuagi.cn/)'));
   assert.ok(markdown.includes('[yuntu961@gmail.com](mailto:yuntu961@gmail.com)'));
 });

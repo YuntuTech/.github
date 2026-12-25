@@ -58,8 +58,8 @@ export function render(repos) {
     rows[group].push('| '+sections[group]+' | **['+safe(title)+'](https://github.com/'+r.full_name+')**'+flags+' | '+safe(summary)+' | '+(authors.has(owner)?link(owner):company)+' | '+fmt(stars)+' |');
   }
   const result=[
-    '[![云途科技 · Yuntu Tech](https://raw.githubusercontent.com/YuntuTech/.github/main/profile/yuntu-tech.png)](https://www.yuntuagi.cn/)',
-    '我们是南京天奇云途网络科技有限公司。这里汇集了团队公开发布的工具、Skill 和研究项目。点击项目名称即可查看使用说明和下载方式。',
+    '[![云途科技 · Yuntu Tech · 南京长江大桥与紫峰大厦剪影](https://raw.githubusercontent.com/YuntuTech/.github/main/profile/yuntu-tech.png)](https://www.yuntuagi.cn/)',
+    '我们是来自南京的云途科技团队。我们做 AI 创作工具和 Windows 桌面应用，也把开发过程写成教程。点击下方项目名称，查看使用说明和下载方式。',
     '**'+rows.flat().length+' 个公开项目**　·　**'+fmt(total)+' 个 Star**　·　[云途官网](https://www.yuntuagi.cn/)　·　[yuntu961@gmail.com](mailto:yuntu961@gmail.com)'
   ];
   result.push(['| 分类 | 项目 | 用途 | 作者 | Star |','| :--- | :--- | :--- | :--- | ---: |',...rows.flat()].join('\n'));
