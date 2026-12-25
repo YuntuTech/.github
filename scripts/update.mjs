@@ -7,8 +7,8 @@ const company = 'YuntuTech';
 const authors = new Map([['yuntu2026','云途'],['appleboluo','菠萝同学']]);
 // Metadata is keyed by immutable repository ID so links survive a rename.
 const catalog = new Map([
-  [1505623748, ['products','角色光标工坊','用人物或宠物照片制作一套动态鼠标光标。','yt-cursor-skin']],
-  [1508814799, ['products','键鼠桌宠工坊','把喜欢的角色或猫咪做成会跟着你打字的桌宠。','yt-keyboard-pet']],
+  [1505623748, ['products','角色光标工坊','用人物或宠物照片制作一套动态鼠标光标。']],
+  [1508814799, ['products','键鼠桌宠工坊','把喜欢的角色或猫咪做成会跟着你打字的桌宠。']],
   [1505667800, ['products','AI 选题工作台','从热门视频和评论中提炼选题，整理拍摄稿。']],
   [1497260033, ['products','抖音入库工具','批量转写视频口播，把逐字稿和原链接存进飞书。']],
   [1510370285, ['skills','像素街机科普','用像素游戏演示科学原理，生成竖屏科普短片。']],
@@ -53,33 +53,15 @@ function galleryCard(id,url,title,summary) {
   return `<a href="${url}"><picture><source media="(max-width: 740px)" srcset="${file}-small.png"><img src="${file}.png" width="49%" alt="${safe(title)} · ${credit} · ${safe(summary)}"></picture></a>`;
 }
 
-function gallery(url, pictures, width) {
-  return '<p align="center">'+pictures.map(([src,alt])=>
-    '<a href="'+url+'"><img src="'+src+'" width="'+width+'%" alt="'+alt+'"></a>'
-  ).join(' ')+'</p>';
-}
-
 function project(r) {
   const url='https://github.com/'+r.full_name;
-  const base=raw+r.full_name+'/main/';
   const description=Array.from((r.description || '查看项目说明').replace(/\s+/g,' ').trim());
   const short=description.length>38 ? description.slice(0,37).join('')+'…' : description.join('');
-  const [group,title,summary,slug]=catalog.get(r.id) || ['more',r.name,short];
+  const [,title,summary]=catalog.get(r.id) || ['more',r.name,short];
   const flags=(r.archived?' · 已归档':'')+(r.fork?' · Fork':'');
   const name='['+safe(title)+']('+url+')';
   const body=designs.has(r.id) && !flags ? galleryCard(r.id,url,title,summary) : '- **'+name+'** — '+safe(summary)+flags;
-  const parts=[];
-  if (slug) {
-    const pet=r.id===1508814799;
-    const alt=pet?'键鼠桌宠的待机、打字与表情演示':'自定义光标在不同操作下的动画效果';
-    parts.push('**'+safe(title)+'**　·　[试用与安装]('+url+'#readme)　·　[查看 Skill 用法]('+site+'/software/skills/'+slug+')',
-      '[!['+alt+']('+base+'docs/images/motion.gif)]('+url+')');
-  }
-  if(r.id===1510370285) {
-    const scenes=[['01-clot','血管止血'],['02-neutrophil','白细胞追击'],['03-oxygen','红细胞送氧'],['04-cilia','气道清灰'],['05-pupil','瞳孔调光']];
-    parts.push('**'+safe(title)+'**　·　[查看制作步骤]('+url+'#readme)',gallery(url,scenes.map(([name,label])=>[base+'screenshots/'+name+'.png',label]),19));
-  }
-  return {group,body,preview:parts.join('\n\n')};
+  return body;
 }
 
 const navigation=[
@@ -107,7 +89,7 @@ function authorLinks() {
 }
 
 export function render(repos) {
-  const profiles=[], previews=[], cards=[],other=[];
+  const profiles=[], cards=[],other=[];
   let total=0,count=0;
   const order=[...catalog.keys()];
   const rank=id=>catalog.has(id)?order.indexOf(id):order.length;
@@ -118,21 +100,19 @@ export function render(repos) {
       profiles.push('['+(authors.get(owner) || '组织主页')+'](https://github.com/'+r.full_name+')');
       continue;
     }
-    const {group,body,preview}=project(r);
-    if(preview) previews.push(preview);
+    const body=project(r);
     (body.startsWith('<a ') ? cards : other).push(body);
     count++;
   }
   const result=[
     `<a href="${site}/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="${banner}"><img src="${art}yuntu-seven.webp" alt="云途科技 · Yuntu Tech · 角鸮与六款工具轮播，涵盖角色光标、键鼠桌宠、抖音入库、选题分析、字幕提取和作品下载" width="100%"></picture></a>`,
-    '我们是来自南京的云途科技团队。第一次用 AI 做项目？试试[用一张照片做出会打字的桌宠]('+site+'/software/skills/yt-keyboard-pet)。',
+    '我们是来自南京的云途科技团队。我们开发桌面应用和内容创作工具，也把制作过程写成教程。第一次用 AI 做项目？跟着[免费教程]('+site+'/software/skills/yt-keyboard-pet)，用一张照片做出会打字的桌宠。',
     linkRow(navigation),
-    '### 作品集　<sub>'+count+' 个公开项目　·　'+fmt(total)+' 个 Star</sub>'
+    '### 作品集　·　'+count+' 个公开项目　·　'+fmt(total)+' 个 Star',
+    '想换个桌面，可以把同一张照片做成动态光标和桌宠。做短视频时，可以先从评论里找选题，再把参考视频的口播批量转成文字，存进飞书。点开卡片就能查看项目说明和用法。'
   ];
   for(let i=0;i<cards.length;i+=2) result.push('<p>'+cards.slice(i,i+2).join(' ')+'</p>');
   if(other.length) result.push(other.join('\n'));
-  if(previews.length) result.push('<details>\n<summary>查看作品演示、试用与教程</summary>\n\n'+
-    previews.join('\n\n---\n\n')+'\n\n<sub>胡桃、神里绫华示例仅供免费试用，角色版权归米哈游所有。输入密码前请暂停桌宠的键鼠联动。</sub>\n\n</details>');
   result.push('---',
     '每天都在重复哪一步？把你现在的做法和想省下的时间写给我们，一起看看 AI 能帮上什么忙。',
     linkRow(contact),

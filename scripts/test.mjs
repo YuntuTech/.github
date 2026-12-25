@@ -33,14 +33,13 @@ test('navigation, contact and author cards use the right links and local artwork
     }
   }
 });
-test('showcase keeps real demos, learning, tool and collaboration destinations',()=>{
+test('keep learning, tool and collaboration links without the demo section',()=>{
   const preview=render([sample(1505623748,'cursor','yuntu2026'),sample(1508814799,'pet','yuntu2026'),sample(1510370285,'science','appleboluo')]);
   for(const route of ['learning','software/skills','community','enterprise']){
     assert.ok(preview.includes('href="https://www.yuntuagi.cn/'+route+'"'));
   }
   assert.doesNotMatch(preview,/width="32%"/);
-  assert.equal(preview.match(/motion\.gif/g)?.length,2);
-  assert.equal(preview.match(/science\/main\/screenshots\//g)?.length,5);
+  assert.doesNotMatch(preview,/查看作品演示|motion\.gif|screenshots\//);
   assert.ok(!preview.includes('| :---'));
   assert.ok(!render([]).includes('motion.gif'));
 });
@@ -74,11 +73,11 @@ test('use current URL after rename, stop on API errors',()=>{
   assert.ok(render([sample(1505623748,'new-name','yuntu2026')]).includes('href="https://github.com/yuntu2026/new-name"'));
   assert.throws(()=>collect(()=>({message:'Error'})));
 });
-test('compact directory keeps every project visible once and media collapsed',()=>{
+test('compact directory keeps every project visible once and statistics aligned',()=>{
   const repos=[1505623748,1508814799,1505667800,1497260033,1510370285,1485525582]
     .map((id,i)=>sample(id,'tool-'+i,'yuntu2026'));
   const result=render(repos);
-  const intro=result.split('<details>')[0];
+  const intro=result.split('\n---\n')[0];
   assert.equal(intro.match(/width="49%"/g)?.length,6);
   assert.equal(intro.match(/<p><a href=/g)?.length,3);
   for(const key of ['cursor','pet','topics','archive','arcade','grid']){
@@ -92,7 +91,8 @@ test('compact directory keeps every project visible once and media collapsed',()
   assert.match(intro,/键鼠桌宠工坊 · 云途/);
   assert.equal(intro.match(/github\.com\/yuntu2026\/tool-/g)?.length,6);
   assert.doesNotMatch(intro,/motion\.gif|screenshots\/|试用与安装|<details open/);
-  assert.match(result,/<details>\n<summary>查看作品演示、试用与教程<\/summary>[^]*?motion\.gif[^]*?screenshots\/[^]*?<\/details>/);
+  assert.match(result,/^### 作品集　·　6 个公开项目　·　6 个 Star$/m);
+  assert.deepEqual(result.match(/<summary>.*?<\/summary>/g),['<summary>使用许可与统计说明</summary>']);
   const future=render([{...sample(55,'extra','YuntuTech'),description:'内容'.repeat(50)}]);
   assert.match(future,/- \*\*\[extra\].*…/);
   assert.doesNotMatch(future,/## products|## skills|## research/);
