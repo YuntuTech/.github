@@ -82,6 +82,30 @@ function project(r) {
   return {group,body,preview:parts.join('\n\n')};
 }
 
+const navigation=[
+  ['learn','学习中心',site+'/learning',24],
+  ['software','Skill 与软件',site+'/software/skills',24],
+  ['community','实践社群',site+'/community',24],
+  ['collab','项目合作',site+'/enterprise',24]
+];
+const contact=[
+  ['mail','一起做个工具，写信到 yuntu961@gmail.com','mailto:yuntu961@gmail.com',49],
+  ['business','企业服务',site+'/enterprise',24],
+  ['web','云途官网',site+'/',24]
+];
+function linkRow(items) {
+  return '<p align="center">'+items.map(([key,label,href,width])=>{
+    const file=art+'links/'+key;
+    return `<a href="${href}"><picture><source media="(max-width: 740px)" srcset="${file}-small.png"><img src="${file}.png" width="${width}%" alt="${label}"></picture></a>`;
+  }).join(' ')+'</p>';
+}
+function authorLinks() {
+  return '<p align="center">'+[...authors].map(([user,name])=>{
+    const key=user==='yuntu2026'?'yuntu':'boluo';
+    return `<a href="https://github.com/${user}"><img src="${art}links/${key}.png" height="37" alt="项目作者 · ${name}"></a>`;
+  }).join('　')+'</p>';
+}
+
 export function render(repos) {
   const profiles=[], previews=[], cards=[],other=[];
   let total=0,count=0;
@@ -102,7 +126,7 @@ export function render(repos) {
   const result=[
     `<a href="${site}/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="${banner}"><img src="${art}yuntu-seven.webp" alt="云途科技 · Yuntu Tech · 角鸮与六款工具轮播，涵盖角色光标、键鼠桌宠、抖音入库、选题分析、字幕提取和作品下载" width="100%"></picture></a>`,
     '我们是来自南京的云途科技团队。第一次用 AI 做项目？试试[用一张照片做出会打字的桌宠]('+site+'/software/skills/yt-keyboard-pet)。',
-    '[学习中心]('+site+'/learning)　 ·　 [Skill 与软件]('+site+'/software/skills)　 ·　 [实践社群]('+site+'/community)　 ·　 [项目合作]('+site+'/enterprise)',
+    linkRow(navigation),
     '### 作品集　<sub>'+count+' 个公开项目　·　'+fmt(total)+' 个 Star</sub>'
   ];
   for(let i=0;i<cards.length;i+=2) result.push('<p>'+cards.slice(i,i+2).join(' ')+'</p>');
@@ -110,9 +134,9 @@ export function render(repos) {
   if(previews.length) result.push('<details>\n<summary>查看作品演示、试用与教程</summary>\n\n'+
     previews.join('\n\n---\n\n')+'\n\n<sub>胡桃、神里绫华示例仅供免费试用，角色版权归米哈游所有。输入密码前请暂停桌宠的键鼠联动。</sub>\n\n</details>');
   result.push('---',
-    '**一起做个工具**　有哪件事你每天都得重复做？把你的工作步骤写给我们，聊聊哪些可以交给 AI。',
-    '[yuntu961@gmail.com](mailto:yuntu961@gmail.com)　 ·　 [企业服务]('+site+'/enterprise)　 ·　 [云途官网]('+site+'/)',
-    '<sub>项目作者　'+[...authors].map(([user,name])=>'<a href="https://github.com/'+user+'">'+name+'</a>').join('　/　')+'</sub>',
+    '每天都在重复哪一步？把你现在的做法和想省下的时间写给我们，一起看看 AI 能帮上什么忙。',
+    linkRow(contact),
+    authorLinks(),
     '<details>\n<summary>使用许可与统计说明</summary>\n\n各项目的使用条件以原仓库为准。本页原创内容适用[云途非商业源码许可 1.1]('+doc+'/blob/main/LICENSE.txt)。商业使用须事先取得书面授权。\n\nStar 按公开仓库去重汇总，含主页仓库。项目数不含主页仓库。'+(profiles.length?'主页源码 · '+profiles.join(' / '):'')+'\n\n</details>');
   return result.join('\n\n')+'\n';
 }

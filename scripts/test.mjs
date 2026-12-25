@@ -12,12 +12,31 @@ test('keep the official company link, artwork and contact when regenerating',()=
   assert.ok(markdown.includes('profile/yuntu-seven.webp'));
   assert.ok(existsSync(new URL('../profile/yuntu-seven.webp',import.meta.url)));
   assert.ok(existsSync(new URL('../profile/yuntu-seven.png',import.meta.url)));
-  assert.ok(markdown.includes('[yuntu961@gmail.com](mailto:yuntu961@gmail.com)'));
+  assert.ok(markdown.includes('href="mailto:yuntu961@gmail.com"'));
+});
+test('navigation, contact and author cards use the right links and local artwork',()=>{
+  const page=render([]);
+  const site='https://www.yuntuagi.cn';
+  for(const [key,dest] of Object.entries({
+    learn:site+'/learning',software:site+'/software/skills',community:site+'/community',
+    collab:site+'/enterprise',mail:'mailto:yuntu961@gmail.com',business:site+'/enterprise',web:site+'/',
+    yuntu:'https://github.com/yuntu2026',boluo:'https://github.com/appleboluo'
+  })){
+    const author=dest.startsWith('https://github.com/');
+    const start=page.indexOf('profile/links/'+key+'.png');
+    assert.ok(start>0);
+    assert.ok(page.slice(page.lastIndexOf('<a ',start),start).startsWith('<a href="'+dest+'">'));
+    for(const suffix of author?['.png']:['.png','-small.png']){
+      const path='profile/links/'+key+suffix;
+      assert.ok(page.includes(path));
+      assert.ok(existsSync(new URL('../'+path,import.meta.url)));
+    }
+  }
 });
 test('showcase keeps real demos, learning, tool and collaboration destinations',()=>{
   const preview=render([sample(1505623748,'cursor','yuntu2026'),sample(1508814799,'pet','yuntu2026'),sample(1510370285,'science','appleboluo')]);
   for(const route of ['learning','software/skills','community','enterprise']){
-    assert.ok(preview.includes('](https://www.yuntuagi.cn/'+route+')'));
+    assert.ok(preview.includes('href="https://www.yuntuagi.cn/'+route+'"'));
   }
   assert.doesNotMatch(preview,/width="32%"/);
   assert.equal(preview.match(/motion\.gif/g)?.length,2);

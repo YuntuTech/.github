@@ -2,7 +2,7 @@
 
 我们是来自南京的云途科技团队。第一次用 AI 做项目？试试[用一张照片做出会打字的桌宠](https://www.yuntuagi.cn/software/skills/yt-keyboard-pet)。
 
-[学习中心](https://www.yuntuagi.cn/learning)　 ·　 [Skill 与软件](https://www.yuntuagi.cn/software/skills)　 ·　 [实践社群](https://www.yuntuagi.cn/community)　 ·　 [项目合作](https://www.yuntuagi.cn/enterprise)
+<p align="center"><a href="https://www.yuntuagi.cn/learning"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/learn-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/learn.png" width="24%" alt="学习中心"></picture></a> <a href="https://www.yuntuagi.cn/software/skills"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/software-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/software.png" width="24%" alt="Skill 与软件"></picture></a> <a href="https://www.yuntuagi.cn/community"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/community-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/community.png" width="24%" alt="实践社群"></picture></a> <a href="https://www.yuntuagi.cn/enterprise"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/collab-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/collab.png" width="24%" alt="项目合作"></picture></a></p>
 
 ### 作品集　<sub>6 个公开项目　·　68 个 Star</sub>
 
@@ -37,11 +37,11 @@
 
 ---
 
-**一起做个工具**　有哪件事你每天都得重复做？把你的工作步骤写给我们，聊聊哪些可以交给 AI。
+每天都在重复哪一步？把你现在的做法和想省下的时间写给我们，一起看看 AI 能帮上什么忙。
 
-[yuntu961@gmail.com](mailto:yuntu961@gmail.com)　 ·　 [企业服务](https://www.yuntuagi.cn/enterprise)　 ·　 [云途官网](https://www.yuntuagi.cn/)
+<p align="center"><a href="mailto:yuntu961@gmail.com"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/mail-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/mail.png" width="49%" alt="一起做个工具，写信到 yuntu961@gmail.com"></picture></a> <a href="https://www.yuntuagi.cn/enterprise"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/business-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/business.png" width="24%" alt="企业服务"></picture></a> <a href="https://www.yuntuagi.cn/"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/web-small.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/web.png" width="24%" alt="云途官网"></picture></a></p>
 
-<sub>项目作者　<a href="https://github.com/yuntu2026">云途</a>　/　<a href="https://github.com/appleboluo">菠萝同学</a></sub>
+<p align="center"><a href="https://github.com/yuntu2026"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/yuntu.png" height="37" alt="项目作者 · 云途"></a>　<a href="https://github.com/appleboluo"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/boluo.png" height="37" alt="项目作者 · 菠萝同学"></a></p>
 
 <details>
 <summary>使用许可与统计说明</summary>
