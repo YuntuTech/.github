@@ -16,11 +16,10 @@ test('keep the official company link, artwork and contact when regenerating',()=
 });
 test('showcase keeps real demos, learning, tool and collaboration destinations',()=>{
   const preview=render([sample(1505623748,'cursor','yuntu2026'),sample(1508814799,'pet','yuntu2026'),sample(1510370285,'science','appleboluo')]);
-  for(const [file,slug] of [['learn','learning'],['tools','software/skills'],['contact','enterprise']]){
-    assert.ok(existsSync(new URL('../profile/'+file+'.svg',import.meta.url)));
-    assert.ok(preview.includes('href="https://www.yuntuagi.cn/'+slug+'"'));
-    assert.ok(preview.includes('/profile/'+file+'.svg'));
+  for(const route of ['learning','software/skills','community','enterprise']){
+    assert.ok(preview.includes('](https://www.yuntuagi.cn/'+route+')'));
   }
+  assert.doesNotMatch(preview,/width="32%"/);
   assert.equal(preview.match(/motion\.gif/g)?.length,2);
   assert.equal(preview.match(/science\/main\/screenshots\//g)?.length,5);
   assert.ok(!preview.includes('| :---'));
@@ -53,7 +52,7 @@ test('multiple pages, safe descriptions and homepage counts',()=>{
   assert.doesNotMatch(output,/<img>\||\[test\]\(url\)/);
 });
 test('use current URL after rename, stop on API errors',()=>{
-  assert.match(render([sample(1505623748,'new-name','yuntu2026')]),/角色光标工坊\]\(https:\/\/github.com\/yuntu2026\/new-name\)/);
+  assert.ok(render([sample(1505623748,'new-name','yuntu2026')]).includes('href="https://github.com/yuntu2026/new-name"'));
   assert.throws(()=>collect(()=>({message:'Error'})));
 });
 test('compact directory keeps every project visible once and media collapsed',()=>{
@@ -61,12 +60,21 @@ test('compact directory keeps every project visible once and media collapsed',()
     .map((id,i)=>sample(id,'tool-'+i,'yuntu2026'));
   const result=render(repos);
   const intro=result.split('<details>')[0];
-  assert.deepEqual(intro.match(/^## .+$/gm),['## products','## skills','## research']);
-  assert.equal(intro.match(/^- \*\*\[/gm)?.length,6);
+  assert.equal(intro.match(/width="49%"/g)?.length,6);
+  assert.equal(intro.match(/<p><a href=/g)?.length,3);
+  for(const key of ['cursor','pet','topics','archive','arcade','grid']){
+    for(const suffix of ['.png','-small.png']){
+      const file='profile/projects/'+key+suffix;
+      assert.ok(intro.includes(file));
+      assert.ok(existsSync(new URL('../'+file,import.meta.url)));
+    }
+  }
+  assert.match(intro,/AI 选题工作台 · 菠萝同学/);
+  assert.match(intro,/键鼠桌宠工坊 · 云途/);
   assert.equal(intro.match(/github\.com\/yuntu2026\/tool-/g)?.length,6);
   assert.doesNotMatch(intro,/motion\.gif|screenshots\/|试用与安装|<details open/);
   assert.match(result,/<details>\n<summary>查看作品演示、试用与教程<\/summary>[^]*?motion\.gif[^]*?screenshots\/[^]*?<\/details>/);
   const future=render([{...sample(55,'extra','YuntuTech'),description:'内容'.repeat(50)}]);
-  assert.match(future,/## more\n\n- .*…/);
+  assert.match(future,/- \*\*\[extra\].*…/);
   assert.doesNotMatch(future,/## products|## skills|## research/);
 });

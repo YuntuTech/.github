@@ -17,7 +17,6 @@ const catalog = new Map([
 const doc = 'https://github.com/YuntuTech/.github';
 const safe = text => String(text || '').replace(/[\r\n]+/g,' ').replace(/[&<>|\[\]\\*_!`~@]/g,c=>'&#'+c.charCodeAt(0)+';');
 const fmt = count => count.toLocaleString('en-US');
-const categories=['products','skills','research','more'];
 
 export function collect(query){
   const repos = new Map();
@@ -42,11 +41,17 @@ const site='https://www.yuntuagi.cn';
 const raw='https://raw.githubusercontent.com/';
 const art=raw+'YuntuTech/.github/main/profile/';
 const banner=art+'yuntu-seven.png';
-const navigation=[
-  ['learn','免费学 AI','/learning'],
-  ['tools','找更多工具','/software/skills'],
-  ['contact','聊聊合作','/enterprise']
-];
+const designs=new Map([
+  [1505623748,['cursor','云途']], [1508814799,['pet','云途']],
+  [1505667800,['topics','菠萝同学']], [1497260033,['archive','云途']],
+  [1510370285,['arcade','菠萝同学']], [1485525582,['grid','菠萝同学']]
+]);
+
+function galleryCard(id,url,title,summary) {
+  const [key,credit]=designs.get(id);
+  const file=art+'projects/'+key;
+  return `<a href="${url}"><picture><source media="(max-width: 740px)" srcset="${file}-small.png"><img src="${file}.png" width="49%" alt="${safe(title)} · ${credit} · ${safe(summary)}"></picture></a>`;
+}
 
 function gallery(url, pictures, width) {
   return '<p align="center">'+pictures.map(([src,alt])=>
@@ -62,7 +67,7 @@ function project(r) {
   const [group,title,summary,slug]=catalog.get(r.id) || ['more',r.name,short];
   const flags=(r.archived?' · 已归档':'')+(r.fork?' · Fork':'');
   const name='['+safe(title)+']('+url+')';
-  const body='- **'+name+'** — '+safe(summary)+flags;
+  const body=designs.has(r.id) && !flags ? galleryCard(r.id,url,title,summary) : '- **'+name+'** — '+safe(summary)+flags;
   const parts=[];
   if (slug) {
     const pet=r.id===1508814799;
@@ -78,7 +83,7 @@ function project(r) {
 }
 
 export function render(repos) {
-  const profiles=[], previews=[], groups=new Map();
+  const profiles=[], previews=[], cards=[],other=[];
   let total=0,count=0;
   const order=[...catalog.keys()];
   const rank=id=>catalog.has(id)?order.indexOf(id):order.length;
@@ -91,26 +96,23 @@ export function render(repos) {
     }
     const {group,body,preview}=project(r);
     if(preview) previews.push(preview);
-    if(!groups.has(group)) groups.set(group,[]);
-    groups.get(group).push(body);
+    (body.startsWith('<a ') ? cards : other).push(body);
     count++;
   }
   const result=[
     `<a href="${site}/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="${banner}"><img src="${art}yuntu-seven.webp" alt="云途科技 · Yuntu Tech · 角鸮与六款工具轮播，涵盖角色光标、键鼠桌宠、抖音入库、选题分析、字幕提取和作品下载" width="100%"></picture></a>`,
-    '### 你好，我们是来自南京的云途科技团队 👋',
-    '想学 AI？跟着免费教程做一套自己的鼠标光标，或是用一张照片，让家里的猫陪你敲键盘。',
-    '<p align="center">'+navigation.map(([name,alt,path])=>'<a href="'+site+path+'"><img src="'+art+name+'.svg?v=1" alt="'+alt+'" width="32%"></a>').join(' ')+'</p>',
-    '<p align="center"><strong>'+count+' 个公开项目</strong>　 ·　 <strong>'+fmt(total)+' 个 Star</strong></p>'
+    '我们是来自南京的云途科技团队。第一次用 AI 做项目？试试[用一张照片做出会打字的桌宠]('+site+'/software/skills/yt-keyboard-pet)。',
+    '[学习中心]('+site+'/learning)　 ·　 [Skill 与软件]('+site+'/software/skills)　 ·　 [实践社群]('+site+'/community)　 ·　 [项目合作]('+site+'/enterprise)',
+    '### 作品集　<sub>'+count+' 个公开项目　·　'+fmt(total)+' 个 Star</sub>'
   ];
-  for (const category of categories) {
-    if(groups.has(category)) result.push('## '+category,groups.get(category).join('\n'));
-  }
+  for(let i=0;i<cards.length;i+=2) result.push('<p>'+cards.slice(i,i+2).join(' ')+'</p>');
+  if(other.length) result.push(other.join('\n'));
   if(previews.length) result.push('<details>\n<summary>查看作品演示、试用与教程</summary>\n\n'+
     previews.join('\n\n---\n\n')+'\n\n<sub>胡桃、神里绫华示例仅供免费试用，角色版权归米哈游所有。输入密码前请暂停桌宠的键鼠联动。</sub>\n\n</details>');
-  result.push('## 有个想做的工具？来找我们聊聊',
-    '把你最想交给 AI 的那件事告诉我们。欢迎[聊聊项目合作]('+site+'/enterprise)，或写信到 [yuntu961@gmail.com](mailto:yuntu961@gmail.com)。',
-    '<p align="center">'+[...authors].map(([user,name])=>'<a href="https://github.com/'+user+'"><img src="https://github.com/'+user+'.png?size=120" height="48" width="48" align="middle" alt="'+name+'的头像"> &nbsp;<strong>'+name+'</strong></a>').join('　　　 ')+'</p>',
-    '<p align="center"><a href="'+site+'/community">了解云途 AI 实践社群</a>　 ·　 <a href="'+site+'/software">浏览全部软件</a>　 ·　 <a href="'+site+'/">云途官网</a></p>',
+  result.push('---',
+    '**一起做个工具**　有哪件事你每天都得重复做？把你的工作步骤写给我们，聊聊哪些可以交给 AI。',
+    '[yuntu961@gmail.com](mailto:yuntu961@gmail.com)　 ·　 [企业服务]('+site+'/enterprise)　 ·　 [云途官网]('+site+'/)',
+    '<sub>项目作者　'+[...authors].map(([user,name])=>'<a href="https://github.com/'+user+'">'+name+'</a>').join('　/　')+'</sub>',
     '<details>\n<summary>使用许可与统计说明</summary>\n\n各项目的使用条件以原仓库为准。本页原创内容适用[云途非商业源码许可 1.1]('+doc+'/blob/main/LICENSE.txt)。商业使用须事先取得书面授权。\n\nStar 按公开仓库去重汇总，含主页仓库。项目数不含主页仓库。'+(profiles.length?'主页源码 · '+profiles.join(' / '):'')+'\n\n</details>');
   return result.join('\n\n')+'\n';
 }
