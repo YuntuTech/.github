@@ -1,4 +1,4 @@
-[![云途科技 · Yuntu Tech · 角鸮、光标与猫爪点缀的几何卡片](https://raw.githubusercontent.com/YuntuTech/.github/main/profile/yuntu-collage.png)](https://www.yuntuagi.cn/)
+<a href="https://www.yuntuagi.cn/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/yuntu-collage.png"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/yuntu-shuffle.webp" alt="云途科技 · Yuntu Tech · 角色光标工坊、键鼠桌宠工坊与抖音入库工具" width="100%"></picture></a>
 
 ### 你好，我们是来自南京的云途科技团队 👋
 

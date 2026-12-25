@@ -96,7 +96,7 @@ export function render(repos) {
     count++;
   }
   const result=[
-    '[![云途科技 · Yuntu Tech · 角鸮、光标与猫爪点缀的几何卡片]('+banner+')]('+site+'/)',
+    `<a href="${site}/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="${banner}"><img src="${art}yuntu-shuffle.webp" alt="云途科技 · Yuntu Tech · 角色光标工坊、键鼠桌宠工坊与抖音入库工具" width="100%"></picture></a>`,
     '### 你好，我们是来自南京的云途科技团队 👋',
     '想学 AI？跟着免费教程做一套自己的鼠标光标，或是用一张照片，让家里的猫陪你敲键盘。',
     '<p align="center">'+navigation.map(([name,alt,path])=>'<a href="'+site+path+'"><img src="'+art+name+'.svg?v=1" alt="'+alt+'" width="32%"></a>').join(' ')+'</p>',

@@ -6,7 +6,11 @@ const sample=(id,name,login,stars=1)=>({id,name,owner:{login},full_name:login+'/
 test('keep the official company link, artwork and contact when regenerating',()=>{
   const markdown=render([]);
   assert.ok(markdown.includes('来自南京的云途科技团队'));
-  assert.ok(markdown.includes('profile/yuntu-collage.png)](https://www.yuntuagi.cn/)'));
+  assert.ok(markdown.includes('<a href="https://www.yuntuagi.cn/"><picture>'));
+  assert.ok(markdown.includes('prefers-reduced-motion: reduce'));
+  assert.ok(markdown.includes('profile/yuntu-collage.png'));
+  assert.ok(markdown.includes('profile/yuntu-shuffle.webp'));
+  assert.ok(existsSync(new URL('../profile/yuntu-shuffle.webp',import.meta.url)));
   assert.ok(existsSync(new URL('../profile/yuntu-collage.png',import.meta.url)));
   assert.ok(markdown.includes('[yuntu961@gmail.com](mailto:yuntu961@gmail.com)'));
 });
