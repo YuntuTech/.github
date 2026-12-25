@@ -64,11 +64,11 @@ function project(r) {
   return body;
 }
 
-const contact=[
-  ['personal','一起做个工具 · 个人合作',site+'/enterprise',24],
-  ['course','AI实战教学',site+'/community',24],
-  ['company','企业服务',site+'/enterprise?tab=services',24],
-  ['home','云途官网',site+'/',24]
+const navigation=[
+  ['study','免费AI学习',site+'/learning',24],
+  ['download','开源项目下载',site+'/software/skills',24],
+  ['services','企业服务',site+'/enterprise?tab=services',24],
+  ['join','加入云途',site+'/community',24]
 ];
 function linkRow(items) {
   return '<p align="center">'+items.map(([key,label,href,width])=>{
@@ -102,7 +102,7 @@ export function render(repos) {
     `<a href="${site}/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="${banner}"><img src="${art}yuntu-seven.webp" alt="云途科技 · Yuntu Tech · 角鸮与六款工具轮播，涵盖角色光标、键鼠桌宠、抖音入库、选题分析、字幕提取和作品下载" width="100%"></picture></a>`,
     '我们是来自南京的云途科技团队。我们开发桌面应用和内容创作工具，也把制作过程写成教程。第一次用 AI 做项目？跟着[免费教程]('+site+'/software/skills/yt-keyboard-pet)，用一张照片做出会打字的桌宠。',
     '想学 AI，欢迎来社群一起做项目。想聊工具开发或企业培训，可以加微信 `TQwendao`（云途本人）。',
-    linkRow(contact),
+    linkRow(navigation),
     '### 社群现有共创者',
     authorLinks(),
     '---',

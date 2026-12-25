@@ -15,14 +15,15 @@ test('keep the official company link, artwork and contact when regenerating',()=
   assert.equal(markdown.match(/TQwendao/g)?.length,1);
   assert.ok(markdown.includes('`TQwendao`（云途本人）'));
   assert.doesNotMatch(markdown,/wechat[.]md|AI免费学习|profile\/links\/collab/);
-  assert.match(markdown,/AI实战教学/);
+  assert.deepEqual(Array.from(markdown.matchAll(/width="24%" alt="([^"]+)"/g),m=>m[1]),
+    ['免费AI学习','开源项目下载','企业服务','加入云途']);
   assert.match(markdown,/### 社群现有共创者[^]*?社群共创者 · 云途[^]*?社群共创者 · 菠萝同学/);
 });
 test('navigation, contact and author cards use the right links and local artwork',()=>{
   const page=render([]);
   const site='https://www.yuntuagi.cn';
   for(const [key,dest] of Object.entries({
-    personal:site+'/enterprise',course:site+'/community',company:site+'/enterprise?tab=services',home:site+'/',
+    study:site+'/learning',download:site+'/software/skills',services:site+'/enterprise?tab=services',join:site+'/community',
     yuntu:'https://github.com/yuntu2026',boluo:'https://github.com/appleboluo'
   })){
     const author=['yuntu','boluo'].includes(key);
@@ -38,11 +39,11 @@ test('navigation, contact and author cards use the right links and local artwork
 });
 test('keep learning, tool and collaboration links without the demo section',()=>{
   const preview=render([sample(1505623748,'cursor','yuntu2026'),sample(1508814799,'pet','yuntu2026'),sample(1510370285,'science','appleboluo')]);
-  for(const route of ['community','enterprise','enterprise?tab=services']){
+  for(const route of ['learning','software/skills','enterprise?tab=services','community']){
     assert.ok(preview.includes('href="https://www.yuntuagi.cn/'+route+'"'));
   }
   assert.equal(preview.match(/width="24%"/g)?.length,4);
-  assert.match(preview,/想学 AI[^]*?links\/personal.png[^]*?社群现有共创者[^]*?开源作品集[^]*?projects\/cursor.png/);
+  assert.match(preview,/想学 AI[^]*?links\/study.png[^]*?社群现有共创者[^]*?开源作品集[^]*?projects\/cursor.png/);
   assert.doesNotMatch(preview,/width="32%"/);
   assert.doesNotMatch(preview,/查看作品演示|motion\.gif|screenshots\//);
   assert.ok(!preview.includes('| :---'));
