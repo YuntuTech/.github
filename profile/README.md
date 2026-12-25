@@ -1,4 +1,4 @@
-[![云途科技 · Yuntu Tech · AI 实践、创作工具与桌面应用](https://raw.githubusercontent.com/YuntuTech/.github/85595a78501534b6e430bb6aede4f422e2d9285c/profile/yuntu-tech.png)](https://www.yuntuagi.cn/)
+[![云途科技 · Yuntu Tech · 角鸮与光标设计窗口](https://raw.githubusercontent.com/YuntuTech/.github/main/profile/yuntu-studio.png)](https://www.yuntuagi.cn/)
 
 ### 你好，我们是来自南京的云途科技团队 👋
 
