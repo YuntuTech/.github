@@ -90,7 +90,7 @@ function authorLinks() {
 }
 
 export function render(repos) {
-  const profiles=[], cards=[],other=[];
+  const cards=[],other=[];
   let total=0,count=0;
   const order=[...catalog.keys()];
   const rank=id=>catalog.has(id)?order.indexOf(id):order.length;
@@ -98,7 +98,6 @@ export function render(repos) {
     const owner=r.owner.login;
     total+=r.stargazers_count;
     if(r.full_name===company+'/.github' || r.name.toLowerCase()===owner.toLowerCase()){
-      profiles.push('['+(authors.get(owner) || '组织主页')+'](https://github.com/'+r.full_name+')');
       continue;
     }
     const body=project(r);
@@ -120,7 +119,8 @@ export function render(repos) {
     '---',
     '### 社群现有共创者',
     authorLinks(),
-    '<details>\n<summary>使用许可与统计说明</summary>\n\n各项目的使用条件以原仓库为准。本页原创内容适用[云途非商业源码许可 1.1]('+doc+'/blob/main/LICENSE.txt)。商业使用须事先取得书面授权。\n\nStar 按公开仓库去重汇总，含主页仓库。项目数不含主页仓库。'+(profiles.length?'主页源码 · '+profiles.join(' / '):'')+'\n\n</details>');
+    '---',
+    '各项目的使用条件以原仓库为准。本页原创内容适用[云途非商业源码许可 1.1]('+doc+'/blob/main/LICENSE.txt)。商业使用须事先取得书面授权。');
   return result.join('\n\n')+'\n';
 }
 if (resolve(process.argv[1])===fileURLToPath(import.meta.url)) {

@@ -26,11 +26,6 @@
 
 <p align="center"><a href="https://github.com/yuntu2026"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/yuntu.png" height="37" alt="社群共创者 · 云途"></a>　<a href="https://github.com/appleboluo"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/links/boluo.png" height="37" alt="社群共创者 · 菠萝同学"></a></p>
 
-<details>
-<summary>使用许可与统计说明</summary>
+---
 
 各项目的使用条件以原仓库为准。本页原创内容适用[云途非商业源码许可 1.1](https://github.com/YuntuTech/.github/blob/main/LICENSE.txt)。商业使用须事先取得书面授权。
-
-Star 按公开仓库去重汇总，含主页仓库。项目数不含主页仓库。主页源码 · [菠萝同学](https://github.com/appleboluo/appleboluo) / [云途](https://github.com/yuntu2026/yuntu2026) / [组织主页](https://github.com/YuntuTech/.github)
-
-</details>
