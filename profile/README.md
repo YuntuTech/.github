@@ -2,57 +2,53 @@
 
 ### 你好，我们是来自南京的云途科技团队 👋
 
-**想学 AI？先拿一张猫咪照片试试。** 跟着教程把它做成一套鼠标光标，或者让小猫坐到桌面上，陪你一起敲键盘。想先看看效果？下面就有现成的作品可以试。
+想学 AI？跟着免费教程做一套自己的鼠标光标，或是用一张照片，让家里的猫陪你敲键盘。
 
 <p align="center"><a href="https://www.yuntuagi.cn/learning"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/learn.svg?v=1" alt="免费学 AI" width="32%"></a> <a href="https://www.yuntuagi.cn/software/skills"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/tools.svg?v=1" alt="找更多工具" width="32%"></a> <a href="https://www.yuntuagi.cn/enterprise"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/contact.svg?v=1" alt="聊聊合作" width="32%"></a></p>
 
 <p align="center"><strong>6 个公开项目</strong>　 ·　 <strong>68 个 Star</strong></p>
 
-## 用一张照片，换个桌面
+## products
 
-**[角色光标工坊](https://github.com/yuntu2026/yt-cursor-skin)**　·　[云途](https://github.com/yuntu2026)　⭐ 62
+- **[角色光标工坊](https://github.com/yuntu2026/yt-cursor-skin)** — 用人物或宠物照片制作一套动态鼠标光标。
+- **[键鼠桌宠工坊](https://github.com/yuntu2026/yt-keyboard-pet)** — 把喜欢的角色或猫咪做成会跟着你打字的桌宠。
+- **[AI 选题工作台](https://github.com/appleboluo/bl_topic)** — 从热门视频和评论中提炼选题，整理拍摄稿。
+- **[抖音入库工具](https://github.com/yuntu2026/yt-douyin-archive)** — 批量转写视频口播，把逐字稿和原链接存进飞书。
 
-选一张喜欢的照片，从 16 种画风里挑一种，做出包含指向、忙碌、拖动等状态的整套光标。
+## skills
+
+- **[像素街机科普](https://github.com/appleboluo/bl_arcade)** — 用像素游戏演示科学原理，生成竖屏科普短片。
+
+## research
+
+- **[OKX 网格回测](https://github.com/appleboluo/bl_grid)** — 用历史数据对比网格策略参数，仅供学习研究。
+
+<details>
+<summary>查看作品演示、试用与教程</summary>
+
+**角色光标工坊**　·　[试用与安装](https://github.com/yuntu2026/yt-cursor-skin#readme)　·　[查看 Skill 用法](https://www.yuntuagi.cn/software/skills/yt-cursor-skin)
 
 [![自定义光标在不同操作下的动画效果](https://raw.githubusercontent.com/yuntu2026/yt-cursor-skin/main/docs/images/motion.gif)](https://github.com/yuntu2026/yt-cursor-skin)
 
-[试用与安装](https://github.com/yuntu2026/yt-cursor-skin#readme)　·　[查看 Skill 用法](https://www.yuntuagi.cn/software/skills/yt-cursor-skin)
+---
 
-**[键鼠桌宠工坊](https://github.com/yuntu2026/yt-keyboard-pet)**　·　[云途](https://github.com/yuntu2026)　⭐ 4
-
-你打字，它也跟着敲。停下来，它就把一只手放回鼠标，眼睛跟着光标走。
+**键鼠桌宠工坊**　·　[试用与安装](https://github.com/yuntu2026/yt-keyboard-pet#readme)　·　[查看 Skill 用法](https://www.yuntuagi.cn/software/skills/yt-keyboard-pet)
 
 [![键鼠桌宠的待机、打字与表情演示](https://raw.githubusercontent.com/yuntu2026/yt-keyboard-pet/main/docs/images/motion.gif)](https://github.com/yuntu2026/yt-keyboard-pet)
 
-[试用与安装](https://github.com/yuntu2026/yt-keyboard-pet#readme)　·　[查看 Skill 用法](https://www.yuntuagi.cn/software/skills/yt-keyboard-pet)
+---
 
-<sub>胡桃、神里绫华示例仅供免费试用，角色版权归米哈游所有。输入密码前请暂停桌宠的键鼠联动。</sub>
-
-## 从一个选题到一条短片
-
-**[AI 选题工作台](https://github.com/appleboluo/bl_topic)**　·　[菠萝同学](https://github.com/appleboluo)
-
-视频下面几百条评论，大家反复问的是什么？把这些问题挑出来，整理成下一条视频的拍摄稿。
-
-**[抖音入库工具](https://github.com/yuntu2026/yt-douyin-archive)**　·　[云途](https://github.com/yuntu2026)
-
-把收藏的视频转成逐字稿，连同原链接存进飞书。下次哪怕只记得一句台词，也能搜到原视频。
-
-**[像素街机科普](https://github.com/appleboluo/bl_arcade)**　·　[菠萝同学](https://github.com/appleboluo)
-
-血小板怎么堵住伤口？把它做成一关像素游戏，看看血小板赶来填补缺口、纤维蛋白织网加固的过程。
+**像素街机科普**　·　[查看制作步骤](https://github.com/appleboluo/bl_arcade#readme)
 
 <p align="center"><a href="https://github.com/appleboluo/bl_arcade"><img src="https://raw.githubusercontent.com/appleboluo/bl_arcade/main/screenshots/01-clot.png" width="19%" alt="血管止血"></a> <a href="https://github.com/appleboluo/bl_arcade"><img src="https://raw.githubusercontent.com/appleboluo/bl_arcade/main/screenshots/02-neutrophil.png" width="19%" alt="白细胞追击"></a> <a href="https://github.com/appleboluo/bl_arcade"><img src="https://raw.githubusercontent.com/appleboluo/bl_arcade/main/screenshots/03-oxygen.png" width="19%" alt="红细胞送氧"></a> <a href="https://github.com/appleboluo/bl_arcade"><img src="https://raw.githubusercontent.com/appleboluo/bl_arcade/main/screenshots/04-cilia.png" width="19%" alt="气道清灰"></a> <a href="https://github.com/appleboluo/bl_arcade"><img src="https://raw.githubusercontent.com/appleboluo/bl_arcade/main/screenshots/05-pupil.png" width="19%" alt="瞳孔调光"></a></p>
 
-### 研究项目
+<sub>胡桃、神里绫华示例仅供免费试用，角色版权归米哈游所有。输入密码前请暂停桌宠的键鼠联动。</sub>
 
-**[OKX 网格回测](https://github.com/appleboluo/bl_grid)**　·　[菠萝同学](https://github.com/appleboluo)　⭐ 2
-
-用不同时间段的历史数据对比网格参数。仅供学习研究。
+</details>
 
 ## 有个想做的工具？来找我们聊聊
 
-你可以直接告诉我们，平时哪件事最费时间、现在怎么做、希望 AI 帮到哪一步。想自己动手，可以跟着[免费教程](https://www.yuntuagi.cn/learning)练习。想和我们一起做，欢迎[聊聊项目合作](https://www.yuntuagi.cn/enterprise)，或发邮件到 [yuntu961@gmail.com](mailto:yuntu961@gmail.com)。
+把你最想交给 AI 的那件事告诉我们。欢迎[聊聊项目合作](https://www.yuntuagi.cn/enterprise)，或写信到 [yuntu961@gmail.com](mailto:yuntu961@gmail.com)。
 
 <p align="center"><a href="https://github.com/yuntu2026"><img src="https://github.com/yuntu2026.png?size=120" height="48" width="48" align="middle" alt="云途的头像"> &nbsp;<strong>云途</strong></a>　　　 <a href="https://github.com/appleboluo"><img src="https://github.com/appleboluo.png?size=120" height="48" width="48" align="middle" alt="菠萝同学的头像"> &nbsp;<strong>菠萝同学</strong></a></p>
 

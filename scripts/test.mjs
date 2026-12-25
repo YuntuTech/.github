@@ -51,3 +51,17 @@ test('use current URL after rename, stop on API errors',()=>{
   assert.match(render([sample(1505623748,'new-name','yuntu2026')]),/角色光标工坊\]\(https:\/\/github.com\/yuntu2026\/new-name\)/);
   assert.throws(()=>collect(()=>({message:'Error'})));
 });
+test('compact directory keeps every project visible once and media collapsed',()=>{
+  const repos=[1505623748,1508814799,1505667800,1497260033,1510370285,1485525582]
+    .map((id,i)=>sample(id,'tool-'+i,'yuntu2026'));
+  const result=render(repos);
+  const intro=result.split('<details>')[0];
+  assert.deepEqual(intro.match(/^## .+$/gm),['## products','## skills','## research']);
+  assert.equal(intro.match(/^- \*\*\[/gm)?.length,6);
+  assert.equal(intro.match(/github\.com\/yuntu2026\/tool-/g)?.length,6);
+  assert.doesNotMatch(intro,/motion\.gif|screenshots\/|试用与安装|<details open/);
+  assert.match(result,/<details>\n<summary>查看作品演示、试用与教程<\/summary>[^]*?motion\.gif[^]*?screenshots\/[^]*?<\/details>/);
+  const future=render([{...sample(55,'extra','YuntuTech'),description:'内容'.repeat(50)}]);
+  assert.match(future,/## more\n\n- .*…/);
+  assert.doesNotMatch(future,/## products|## skills|## research/);
+});
