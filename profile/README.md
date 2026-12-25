@@ -1,8 +1,8 @@
-# 云途科技 · Yuntu Tech
+[![云途科技 · Yuntu Tech](https://raw.githubusercontent.com/YuntuTech/.github/main/profile/yuntu-tech.png)](https://www.yuntuagi.cn/)
 
 我们是南京天奇云途网络科技有限公司。这里汇集了团队公开发布的工具、Skill 和研究项目。点击项目名称即可查看使用说明和下载方式。
 
-**6 个公开项目**　·　**67 个 Star**　·　[云途官网](https://www.yuntuagi.cn/)
+**6 个公开项目**　·　**67 个 Star**　·　[云途官网](https://www.yuntuagi.cn/)　·　[yuntu961@gmail.com](mailto:yuntu961@gmail.com)
 
 | 分类 | 项目 | 用途 | 作者 | Star |
 | :--- | :--- | :--- | :--- | ---: |
