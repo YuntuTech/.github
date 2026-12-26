@@ -8,10 +8,10 @@ test('keep the official company link, artwork and contact when regenerating',()=
   assert.ok(markdown.includes('来自南京的云途科技团队'));
   assert.ok(markdown.includes('<a href="https://www.yuntuagi.cn/"><picture>'));
   assert.ok(markdown.includes('prefers-reduced-motion: reduce'));
-  assert.ok(markdown.includes('profile/yuntu-seven.png'));
+  assert.ok(markdown.includes('profile/yuntu-seven.q90.webp'));
   assert.ok(markdown.includes('profile/yuntu-seven.webp'));
   assert.ok(existsSync(new URL('../profile/yuntu-seven.webp',import.meta.url)));
-  assert.ok(existsSync(new URL('../profile/yuntu-seven.png',import.meta.url)));
+  assert.ok(existsSync(new URL('../profile/yuntu-seven.q90.webp',import.meta.url)));
   assert.equal(markdown.match(/TQwendao/g)?.length,1);
   assert.ok(markdown.includes('`TQwendao`（云途本人）'));
   assert.doesNotMatch(markdown,/wechat[.]md|AI免费学习|profile\/links\/collab/);
@@ -27,10 +27,10 @@ test('navigation, contact and author cards use the right links and local artwork
     yuntu:'https://github.com/yuntu2026',boluo:'https://github.com/appleboluo'
   })){
     const author=['yuntu','boluo'].includes(key);
-    const start=page.indexOf('profile/links/'+key+'.png');
+    const start=page.indexOf('profile/links/'+key+'.q90.webp');
     assert.ok(start>0);
     assert.ok(page.slice(page.lastIndexOf('<a ',start),start).startsWith('<a href="'+dest+'">'));
-    for(const suffix of author?['.png']:['.png','-small.png']){
+    for(const suffix of author?['.q90.webp']:['.q90.webp','-small.q90.webp']){
       const path='profile/links/'+key+suffix;
       assert.ok(page.includes(path));
       assert.ok(existsSync(new URL('../'+path,import.meta.url)));
@@ -43,7 +43,7 @@ test('keep learning, tool and collaboration links without the demo section',()=>
     assert.ok(preview.includes('href="https://www.yuntuagi.cn/'+route+'"'));
   }
   assert.equal(preview.match(/width="24%"/g)?.length,4);
-  assert.match(preview,/想学 AI[^]*?links\/study.png[^]*?社群现有共创者[^]*?开源作品集[^]*?projects\/cursor.png/);
+  assert.match(preview,/想学 AI[^]*?links\/study.q90.webp[^]*?社群现有共创者[^]*?开源作品集[^]*?projects\/cursor.q90.webp/);
   assert.doesNotMatch(preview,/width="32%"/);
   assert.doesNotMatch(preview,/查看作品演示|motion\.gif|screenshots\//);
   assert.ok(!preview.includes('| :---'));
@@ -88,7 +88,7 @@ test('compact directory keeps every project visible once and statistics aligned'
   assert.equal(intro.match(/width="49%"/g)?.length,7);
   assert.equal(intro.match(/<p><a href=/g)?.length,4);
   for(const key of ['cursor','pet','topics','archive','arcade','grid','emoji']){
-    for(const suffix of ['.png','-small.png']){
+    for(const suffix of ['.q90.webp','-small.q90.webp']){
       const file='profile/projects/'+key+suffix;
       assert.ok(intro.includes(file));
       assert.ok(existsSync(new URL('../'+file,import.meta.url)));

@@ -41,7 +41,7 @@ export function collect(query){
 const site='https://www.yuntuagi.cn';
 const raw='https://raw.githubusercontent.com/';
 const art=raw+'YuntuTech/.github/main/profile/';
-const banner=art+'yuntu-seven.png';
+const banner=art+'yuntu-seven.q90.webp';
 const designs=new Map([
   [1505623748,['cursor','云途']], [1508814799,['pet','云途']],
   [1505667800,['topics','菠萝同学']], [1497260033,['archive','云途']],
@@ -52,7 +52,7 @@ const designs=new Map([
 function galleryCard(id,url,title,summary) {
   const [key,credit]=designs.get(id);
   const file=art+'projects/'+key;
-  return `<a href="${url}"><picture><source media="(max-width: 740px)" srcset="${file}-small.png"><img src="${file}.png" width="49%" alt="${safe(title)} · ${credit} · ${safe(summary)}"></picture></a>`;
+  return `<a href="${url}"><picture><source media="(max-width: 740px)" srcset="${file}-small.q90.webp"><img src="${file}.q90.webp" width="49%" alt="${safe(title)} · ${credit} · ${safe(summary)}"></picture></a>`;
 }
 
 function project(r) {
@@ -75,13 +75,13 @@ const navigation=[
 function linkRow(items) {
   return '<p align="center">'+items.map(([key,label,href,width])=>{
     const file=art+'links/'+key;
-    return `<a href="${href}"><picture><source media="(max-width: 740px)" srcset="${file}-small.png"><img src="${file}.png" width="${width}%" alt="${label}"></picture></a>`;
+    return `<a href="${href}"><picture><source media="(max-width: 740px)" srcset="${file}-small.q90.webp"><img src="${file}.q90.webp" width="${width}%" alt="${label}"></picture></a>`;
   }).join(' ')+'</p>';
 }
 function authorLinks() {
   return '<p align="center">'+[...authors].map(([user,name])=>{
     const key=user==='yuntu2026'?'yuntu':'boluo';
-    return `<a href="https://github.com/${user}"><img src="${art}links/${key}.png" height="37" alt="社群共创者 · ${name}"></a>`;
+    return `<a href="https://github.com/${user}"><img src="${art}links/${key}.q90.webp" height="37" alt="社群共创者 · ${name}"></a>`;
   }).join('　')+'</p>';
 }
 
@@ -101,7 +101,8 @@ export function render(repos) {
     count++;
   }
   const result=[
-    `<a href="${site}/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="${banner}"><img src="${art}yuntu-seven.webp" alt="云途科技 · Yuntu Tech · 角鸮与六款工具轮播，涵盖角色光标、键鼠桌宠、抖音入库、选题分析、字幕提取和作品下载" width="100%"></picture></a>`,
+    `<a href="${site}/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="${banner}"><img src="${banner}" alt="云途科技 · Yuntu Tech · 角鸮与六款工具，涵盖角色光标、键鼠桌宠、抖音入库、选题分析、字幕提取和作品下载" width="100%"></picture></a>`,
+    '[观看原版工具轮播]('+art+'yuntu-seven.webp)',
     '我们是来自南京的云途科技团队。我们开发桌面应用和内容创作工具，也把制作过程写成教程。第一次用 AI 做项目？跟着[免费教程]('+site+'/software/skills/yt-keyboard-pet)，用一张照片做出会打字的桌宠。',
     '想学 AI，欢迎来社群一起做项目。想聊工具开发或企业培训，可以加微信 `TQwendao`（云途本人）。',
     linkRow(navigation),
