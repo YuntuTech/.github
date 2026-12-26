@@ -12,7 +12,8 @@ const catalog = new Map([
   [1505667800, ['products','AI 选题工作台','从热门视频和评论中提炼选题，整理拍摄稿。']],
   [1497260033, ['products','抖音入库工具','批量转写视频口播，把逐字稿和原链接存进飞书。']],
   [1510370285, ['skills','像素街机科普','用像素游戏演示科学原理，生成竖屏科普短片。']],
-  [1485525582, ['research','OKX 网格回测','用历史数据对比网格策略参数，仅供学习研究。']]
+  [1485525582, ['research','OKX 网格回测','用历史数据对比网格策略参数，仅供学习研究。']],
+  [1511795296, ['skills','微信表情工坊','用人物或宠物照片做出 16 张微信表情，有字、无字各一套。']]
 ]);
 const doc = 'https://github.com/YuntuTech/.github';
 const safe = text => String(text || '').replace(/[\r\n]+/g,' ').replace(/[&<>|\[\]\\*_!`~@]/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -44,7 +45,8 @@ const banner=art+'yuntu-seven.png';
 const designs=new Map([
   [1505623748,['cursor','云途']], [1508814799,['pet','云途']],
   [1505667800,['topics','菠萝同学']], [1497260033,['archive','云途']],
-  [1510370285,['arcade','菠萝同学']], [1485525582,['grid','菠萝同学']]
+  [1510370285,['arcade','菠萝同学']], [1485525582,['grid','菠萝同学']],
+  [1511795296,['emoji','云途']]
 ]);
 
 function galleryCard(id,url,title,summary) {
@@ -107,7 +109,7 @@ export function render(repos) {
     authorLinks(),
     '---',
     '### 开源作品集　·　'+count+' 个公开项目　·　'+fmt(total)+' 个 Star',
-    '想换个桌面，可以把同一张照片做成动态光标和桌宠。做短视频时，可以先从评论里找选题，再把参考视频的口播批量转成文字，存进飞书。点开卡片查看用法。各项目授权范围以原仓库许可为准。'
+    '用同一张照片，可以做一套微信表情，也可以做动态光标和桌宠。做短视频时，可以先从评论里找选题，再把参考视频的口播批量转成文字，存进飞书。点开卡片查看用法。各项目授权范围以原仓库许可为准。'
   ];
   for(let i=0;i<cards.length;i+=2) result.push('<p>'+cards.slice(i,i+2).join(' ')+'</p>');
   if(other.length) result.push(other.join('\n'));

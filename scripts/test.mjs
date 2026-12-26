@@ -81,13 +81,13 @@ test('use current URL after rename, stop on API errors',()=>{
   assert.throws(()=>collect(()=>({message:'Error'})));
 });
 test('compact directory keeps every project visible once and statistics aligned',()=>{
-  const repos=[1505623748,1508814799,1505667800,1497260033,1510370285,1485525582]
+  const repos=[1505623748,1508814799,1505667800,1497260033,1510370285,1485525582,1511795296]
     .map((id,i)=>sample(id,'tool-'+i,'yuntu2026'));
   const result=render(repos);
   const intro=result.split('### 开源作品集')[1];
-  assert.equal(intro.match(/width="49%"/g)?.length,6);
-  assert.equal(intro.match(/<p><a href=/g)?.length,3);
-  for(const key of ['cursor','pet','topics','archive','arcade','grid']){
+  assert.equal(intro.match(/width="49%"/g)?.length,7);
+  assert.equal(intro.match(/<p><a href=/g)?.length,4);
+  for(const key of ['cursor','pet','topics','archive','arcade','grid','emoji']){
     for(const suffix of ['.png','-small.png']){
       const file='profile/projects/'+key+suffix;
       assert.ok(intro.includes(file));
@@ -95,10 +95,11 @@ test('compact directory keeps every project visible once and statistics aligned'
     }
   }
   assert.match(intro,/AI 选题工作台 · 菠萝同学/);
+  assert.match(intro,/微信表情工坊 · 云途/);
   assert.match(intro,/键鼠桌宠工坊 · 云途/);
-  assert.equal(intro.match(/github\.com\/yuntu2026\/tool-/g)?.length,6);
+  assert.equal(intro.match(/github\.com\/yuntu2026\/tool-/g)?.length,7);
   assert.doesNotMatch(intro,/motion\.gif|screenshots\/|试用与安装|<details open/);
-  assert.match(result,/^### 开源作品集　·　6 个公开项目　·　6 个 Star$/m);
+  assert.match(result,/^### 开源作品集　·　7 个公开项目　·　7 个 Star$/m);
   assert.doesNotMatch(result,/<details>|<summary>|主页源码|Star 按公开仓库/);
   assert.ok(result.trimEnd().endsWith('各项目的使用条件以原仓库为准。本页原创内容适用[MIT 协议](https://github.com/YuntuTech/.github/blob/main/LICENSE.txt)。'));
   const future=render([{...sample(55,'extra','YuntuTech'),description:'内容'.repeat(50)}]);
