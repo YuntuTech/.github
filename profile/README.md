@@ -14,9 +14,9 @@
 
 ---
 
-### 开源作品集　·　8 个公开项目　·　124 个 Star
+### 开源作品集　·　9 个公开项目　·　138 个 Star
 
-用同一张照片，可以做一套微信表情，也可以做动态光标和桌宠。做短视频时，可以先从评论里找选题，再把参考视频的口播批量转成文字，存进飞书。点开卡片查看用法。各项目授权范围以原仓库许可为准。
+用同一张照片，可以做一套微信表情，也可以做动态光标、桌宠和输入法皮肤。做短视频时，可以先从评论里找选题，再把参考视频的口播批量转成文字，存进飞书。点开卡片查看用法。各项目授权范围以原仓库许可为准。
 
 <p><a href="https://github.com/yuntu2026/yt-cursor-skin"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/projects/cursor-small.q90.webp"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/projects/cursor.q90.webp" width="49%" alt="角色光标工坊 · 云途 · 用人物或宠物照片制作一套动态鼠标光标。"></picture></a> <a href="https://github.com/yuntu2026/yt-keyboard-pet"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/projects/pet-small.q90.webp"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/projects/pet.q90.webp" width="49%" alt="键鼠桌宠工坊 · 云途 · 把喜欢的角色或猫咪做成会跟着你打字的桌宠。"></picture></a></p>
 
@@ -24,7 +24,7 @@
 
 <p><a href="https://github.com/appleboluo/bl_arcade"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/projects/arcade-small.q90.webp"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/projects/arcade.q90.webp" width="49%" alt="像素街机科普 · 菠萝同学 · 用像素游戏演示科学原理，生成竖屏科普短片。"></picture></a> <a href="https://github.com/appleboluo/bl_grid"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/projects/grid-small.q90.webp"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/projects/grid.q90.webp" width="49%" alt="OKX 网格回测 · 菠萝同学 · 用历史数据对比网格策略参数，仅供学习研究。"></picture></a></p>
 
-<p><a href="https://github.com/yuntu2026/yt-emoji-maker"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/projects/emoji-small.q90.webp"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/projects/emoji.q90.webp" width="49%" alt="微信表情工坊 · 云途 · 用人物或宠物照片做出 16 张微信表情，有字、无字各一套。"></picture></a></p>
+<p><a href="https://github.com/yuntu2026/yt-emoji-maker"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/projects/emoji-small.q90.webp"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/projects/emoji.q90.webp" width="49%" alt="微信表情工坊 · 云途 · 用人物或宠物照片做出 16 张微信表情，有字、无字各一套。"></picture></a> <a href="https://github.com/yuntu2026/yt-ime-skin"><picture><source media="(max-width: 740px)" srcset="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/projects/ime-small.q90.webp"><img src="https://raw.githubusercontent.com/YuntuTech/.github/main/profile/projects/ime.q90.webp" width="49%" alt="输入法皮肤工坊 · 云途 · 用照片或插画制作搜狗拼音动态皮肤、微软拼音背景和安卓键盘设计。"></picture></a></p>
 
 - **[PawPair](https://github.com/appleboluo/PawPair)** — 把自家猫狗的照片做成互动桌宠。PawPair Maker Skill 支持…
 
